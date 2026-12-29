@@ -1,13 +1,13 @@
-//
-//  LogCast.podspec
-//  LogCast
-//
-//  Purpose: CocoaPods spec: points at the same sources under Caster/ at the version the
-//  release tag carries.
-//
-//  Copyright (c) 2024 Rain Tan - see LICENSE for the MIT terms.
-//  SPDX-License-Identifier: MIT
-//
+#
+#  LogCast.podspec
+#  LogCast
+#
+#  Purpose: CocoaPods spec: points at the same sources under Caster/ at the version the
+#  release tag carries.
+#
+#  Copyright (c) 2024 Rain Tan - see LICENSE for the MIT terms.
+#  SPDX-License-Identifier: MIT
+#
 
 Pod::Spec.new do |spec|
   spec.name = "LogCast"
@@ -19,10 +19,10 @@ Pod::Spec.new do |spec|
     Bonjour discovery or a routable unicast peer is unavailable, including inside
     packet-tunnel and VPN sessions. Outbound only, no acknowledgement, no retry.
   DESC
-  spec.homepage = "https://github.com/raintan/LogCast"
+  spec.homepage = "https://github.com/THE13Hill/LogCast"
   spec.license = { :type => "MIT", :file => "LICENSE" }
-  spec.author = { "Rain Tan" => "raintan@users.noreply.github.com" }
-  spec.source = { :git => "https://github.com/raintan/LogCast.git", :tag => spec.version.to_s }
+  spec.author = { "Rain Tan" => "THE13Hill@users.noreply.github.com" }
+  spec.source = { :git => "https://github.com/THE13Hill/LogCast.git", :tag => "v#{spec.version}" }
   spec.ios.deployment_target = "13.0"
   spec.osx.deployment_target = "13.0"
   spec.source_files = "Caster/Sources/LogCast/**/*.{h,m}"

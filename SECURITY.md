@@ -30,7 +30,7 @@ Please do **not** open a public issue for:
 ## How to report
 
 Open a private security advisory on GitHub
-(<https://github.com/raintan/LogCast/security/advisories/new>) with:
+(<https://github.com/THE13Hill/LogCast/security/advisories/new>) with:
 
 - affected component and version,
 - a minimal reproducer — a capture file or the exact bytes, plus the settings

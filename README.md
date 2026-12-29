@@ -1,6 +1,6 @@
 # LogCast
 
-[![CI](https://github.com/raintan/LogCast/actions/workflows/ci.yml/badge.svg)](https://github.com/raintan/LogCast/actions/workflows/ci.yml)
+[![CI](https://github.com/THE13Hill/LogCast/actions/workflows/ci.yml/badge.svg)](https://github.com/THE13Hill/LogCast/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-iOS%2013%2B%20%7C%20macOS%2013%2B-lightgrey.svg)](#requirements)
 [![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)](Package.swift)
@@ -113,7 +113,7 @@ second machine, not a second window.
 ### Swift Package Manager
 
 ```swift
-.package(url: "https://github.com/raintan/LogCast.git", from: "1.0.0")
+.package(url: "https://github.com/THE13Hill/LogCast.git", from: "1.0.0")
 ```
 
 ### CocoaPods

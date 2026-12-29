@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security report
-    url: https://github.com/raintan/LogCast/security/advisories/new
+    url: https://github.com/THE13Hill/LogCast/security/advisories/new
     about: Report a memory-safety or data-exposure issue privately.

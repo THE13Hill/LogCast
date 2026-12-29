@@ -64,5 +64,5 @@ First public release.
 - Multicast delivery cannot be verified in CI. Simulators and VPN routing do not
   reproduce it; it needs a physical device, a receiver, and a real LAN segment.
 
-[Unreleased]: https://github.com/raintan/LogCast/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/raintan/LogCast/releases/tag/v1.0.0
+[Unreleased]: https://github.com/THE13Hill/LogCast/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/THE13Hill/LogCast/releases/tag/v1.0.0
