@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>CastLogger</AssemblyName>
+    <Version>1.1.3</Version>
+    <Product>CastLogger</Product>
+    <Description>Windows multicast log receiver</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CastLogger.Core/CastLogger.Core.csproj" />
+  </ItemGroup>
+</Project>
