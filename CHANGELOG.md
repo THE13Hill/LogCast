@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the sender
+framework.
+
+## [Unreleased]
+
+### Changed
+
+- **Layout** — the sending side now lives under `Caster/`, next to `Receiver/`:
+  sources, tests, demo host, Xcode project, and the project generator. The SwiftPM
+  and CocoaPods manifests stay at the repository root, because SwiftPM resolves a
+  remote dependency only at the root and the podspec's license reference is
+  relative to the spec. No API, wire-format, or behaviour change.
+
+## [1.0.0] - 2026-12-29
+
+First public release.
+
+### Added
+
+- **Sender** — `LCLogCastConfiguration`, `LCLogCaster`, and
+  `LCLogCastPacketEncoder`: an outbound-only IPv4 UDP multicast log sender for
+  iOS 13+, also buildable for macOS 13 so the suite runs without a simulator.
+  Non-blocking sends, caller-owned source identity, optional interface binding,
+  segmentation above a configurable payload limit, and typed errors for every
+  failure path.
+- **v1 wire format** — 16-bit little-endian header, UTF-8 source identifier,
+  single-message frames, and a flipped indexed-XOR payload transform
+  (obfuscation, not encryption). Documented byte for byte in `docs/PROTOCOL.md`.
+- **macOS receiver** — AppKit app with a source list and activity meter, one log
+  window per source, pause-without-stopping reception, Find/Filter, export to
+  UTF-8, persistent settings, interface selection and rejoin on network change,
+  a bounded recovery watchdog, and metadata-only self-diagnostics.
+- **Windows receiver** — Windows Forms port of the same behaviour on .NET 8,
+  plus a .NET 6 build for Windows 7 SP1, sharing one platform-independent core.
+- **DemoApp** — minimal iOS host demonstrating configuration, source-ID
+  persistence, start/stop, and sending.
+- **Tooling** — Swift Package Manager manifest, CocoaPods podspec, Xcode project
+  generator script, Python multicast fixture sender for receiver testing, and
+  CI for the sender, both receiver cores, and their builds.
+
+### Removed
+
+- The legacy `EV1` payload transform and the per-connection `EV1`/`EV2` method
+  selector on both receivers. Payload handling is now a single transform keyed
+  by `encryptionKey`: clear text when the key is empty, flipped indexed-XOR
+  otherwise. Settings written by older builds still load; the retired
+  `encryptionMethod` key is ignored and dropped on the next save.
+
+### Notes
+
+- The bundled receivers default to group `238.2.3.8`, port `2380`,
+  key `LogCast`, so a fresh sender and a fresh receiver interoperate without
+  configuration.
+- Multicast delivery cannot be verified in CI. Simulators and VPN routing do not
+  reproduce it; it needs a physical device, a receiver, and a real LAN segment.
+
+[Unreleased]: https://github.com/raintan/LogCast/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/raintan/LogCast/releases/tag/v1.0.0
