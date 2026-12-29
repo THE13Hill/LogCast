@@ -24,6 +24,95 @@ flowchart TB
 The framework has no singleton. A host owns one `LCLogCaster` per active log
 stream, which makes app, extension, test, and teardown boundaries explicit.
 
+## Topology
+
+Three roles, no coordination between them:
+
+| Role | Knows | Cost of one more peer |
+|---|---|---|
+| Source | its group, port, key, and its own identifier | nothing |
+| Group | nothing: an address and a port | one datagram copy per joined host, paid by the network |
+| Receiver | the group it joined, and the identifier in each frame | its own buffer and window |
+
+The source neither joins the group nor learns where receivers are, so both shapes
+below are the same code path. Neither shape needs a session, a handshake, or a
+registry of listeners.
+
+### One source, many receivers
+
+```mermaid
+flowchart LR
+    subgraph Sources["Log sources"]
+        D["iPhone, dev build<br/>192.168.1.20<br/>source ID: iphone-dev"]
+    end
+    subgraph LAN["LAN segment, TTL 1"]
+        G(("group 238.2.3.8<br/>port 2380"))
+    end
+    subgraph Desks["Receivers, each joined to the group"]
+        M["macOS receiver<br/>192.168.1.30"]
+        W["Windows receiver<br/>192.168.1.31"]
+        T["macOS receiver<br/>192.168.1.32"]
+    end
+    D -->|one sendto per line| G
+    G --> M
+    G --> W
+    G --> T
+```
+
+A developer, a tester, and whoever sits next to the simulator watch the same
+device. Adding the third receiver changes nothing on the device: the sender wrote
+its line before knowing whether anyone was listening, and the kernel replicated it.
+
+### Many sources, many receivers
+
+```mermaid
+flowchart LR
+    subgraph Sources["Log sources"]
+        A["iPhone, dev build<br/>192.168.1.20<br/>ID: iphone-dev"]
+        C["Simulator<br/>192.168.1.22<br/>ID: sim-nightly"]
+        B["iPhone, tester build<br/>192.168.1.21<br/>ID: iphone-qa"]
+    end
+    G8(("group 238.2.3.8<br/>port 2380<br/>dev room"))
+    G9(("group 238.2.3.9<br/>port 2380<br/>QA room"))
+    subgraph Desks["Receivers, one room each"]
+        M["macOS receiver<br/>192.168.1.30"]
+        W["Windows receiver<br/>192.168.1.31"]
+        T["macOS receiver<br/>192.168.1.32"]
+    end
+    A --> G8
+    C --> G8
+    B --> G9
+    G8 --> M
+    G8 --> W
+    G9 --> T
+```
+
+Two sources share the dev group and two desks watch both of them, separating the
+streams by the identifier in the frame header. The tester's device sits in a
+second group, so it reaches only the desk that joined it: the quiet room is a
+sender-side decision, an address and a port, not a filtering rule on the receiver.
+
+Consequences worth designing around:
+
+- **Stream identity is the identifier, not the source address.** Two apps on one
+  device, or one app that took a new DHCP lease after a restart, keep separate
+  windows. Receivers key their state on the identifier and use the address only as
+  a label.
+- **A group plus a port is a room.** Anyone who joins it sees everything in it, and
+  the source cannot tell who did. Isolation is therefore a sender-side decision:
+  choose a different group, not a different receiver.
+- **One room per receiver instance.** The settings hold one group, and the app takes
+  a single-instance lock, so two rooms at one desk mean two machines. This is a
+  deliberate simplification: one receiver, one join, one socket, one recovery path.
+- **Fan-out is paid by the network, once per receiver.** At the default 5,000-byte
+  threshold and a few hundred lines per second, the sender still makes one syscall
+  per line while each joined host receives its own copy.
+- **Nothing is routed by default.** TTL 1 confines the traffic to the segment, which
+  is what keeps diagnostic logs off the corporate core; a tunnel deployment must
+  bind the interface so the group leaves through the tunnel.
+- **Loss is per receiver.** With no acknowledgement there is no shared truth: two
+  windows on the same group can legitimately differ by a few lines.
+
 ## Public API
 
 ```mermaid

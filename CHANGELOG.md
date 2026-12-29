@@ -7,6 +7,12 @@ framework.
 
 ## [Unreleased]
 
+### Added
+
+- **Topology diagrams** — the README and `docs/DESIGN.md` now show one source to
+  many receivers and many sources to many receivers, with example host addresses
+  and multicast groups, and state what the fan-out costs the sender (nothing).
+
 ### Changed
 
 - **Layout** — the sending side now lives under `Caster/`, next to `Receiver/`:

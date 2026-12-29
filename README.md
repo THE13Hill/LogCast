@@ -23,6 +23,72 @@ Most remote-logging tools assume either a discoverable peer (Bonjour) or a known
 
 A group address on the same LAN segment sidesteps all of it. The trade-off is deliberate and listed under [Limitations](#limitations): this is a diagnostic firehose, not a reliable transport.
 
+## Who can watch
+
+Multicast is the reason the sender never needs an audience. It writes each line
+once, and the network hands a copy to every host that joined the group, so the
+number of people watching is a property of the network rather than of the app.
+
+**One device, several desks.** A device under test is watched at the same time by
+the developer, the tester who filed the bug, and a desktop next to the simulator.
+None of them asks the device for a connection, and opening the second and third
+window does not touch the device at all.
+
+```mermaid
+flowchart LR
+    subgraph Sources["Log sources"]
+        D["iPhone, dev build<br/>192.168.1.20<br/>source ID: iphone-dev"]
+    end
+    subgraph LAN["LAN segment, TTL 1"]
+        G(("group 238.2.3.8<br/>port 2380"))
+    end
+    subgraph Desks["Receivers, each joined to the group"]
+        M["macOS receiver<br/>192.168.1.30"]
+        W["Windows receiver<br/>192.168.1.31"]
+        T["macOS receiver<br/>192.168.1.32"]
+    end
+    D -->|one sendto per line| G
+    G --> M
+    G --> W
+    G --> T
+```
+
+**Several devices, several desks.** The same shape repeated. Two devices on the
+dev group are watched from two desks, and each receiver keeps the streams apart by
+the source identifier in the frame header, so a window per device appears on both.
+A third device runs in its own group, and only the desk that joined that group
+sees it.
+
+```mermaid
+flowchart LR
+    subgraph Sources["Log sources"]
+        A["iPhone, dev build<br/>192.168.1.20<br/>ID: iphone-dev"]
+        C["Simulator<br/>192.168.1.22<br/>ID: sim-nightly"]
+        B["iPhone, tester build<br/>192.168.1.21<br/>ID: iphone-qa"]
+    end
+    G8(("group 238.2.3.8<br/>port 2380<br/>dev room"))
+    G9(("group 238.2.3.9<br/>port 2380<br/>QA room"))
+    subgraph Desks["Receivers, one room each"]
+        M["macOS receiver<br/>192.168.1.30"]
+        W["Windows receiver<br/>192.168.1.31"]
+        T["macOS receiver<br/>192.168.1.32"]
+    end
+    A --> G8
+    C --> G8
+    B --> G9
+    G8 --> M
+    G8 --> W
+    G9 --> T
+```
+
+What the fan-out costs the sender is nothing: no per-receiver state, no listener
+count, no notification when a window closes, and one `sendto` per line whether one
+host is listening or five. The rules are the ones under
+[Limitations](#limitations): the same LAN segment, because the group goes out with
+TTL 1, and the same key on both ends. A receiver joins one group at a time and the
+app is single-instance by design, so watching two rooms from one machine means a
+second machine, not a second window.
+
 ## What is in the repository
 
 | Path | Contents |
