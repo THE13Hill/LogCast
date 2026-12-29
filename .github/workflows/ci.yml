@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headers:
+    name: Licence headers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check SPDX and purpose lines
+        run: ./scripts/check-license-headers.sh
+
+  sender:
+    name: Sender (Swift + Xcode)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          swift --version
+          xcodebuild -version
+
+      - name: Build package
+        run: swift build
+
+      - name: Test package
+        run: swift test
+
+      - name: Build framework for iOS
+        run: |
+          xcodebuild -project Caster/LogCast.xcodeproj -scheme LogCast \
+            -sdk iphonesimulator -configuration Debug \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build demo host for iOS
+        run: |
+          xcodebuild -project Caster/LogCast.xcodeproj -scheme DemoApp \
+            -sdk iphonesimulator -configuration Debug \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+  macos-receiver:
+    name: macOS receiver (build)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app
+        run: |
+          xcodebuild -project Receiver/macOS/CastLogger.xcodeproj \
+            -scheme CastLogger -configuration Debug \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      # The receiver's hosted test suite launches the app and needs a window
+      # server and a non-sandboxed shell, so it runs locally rather than in CI.
+      # See Receiver/macOS/README.md.
+
+  windows-core:
+    name: Windows receiver core (.NET 8)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test core harness
+        run: dotnet run --project Receiver/Windows/tests/CastLogger.Core.Tests/CastLogger.Core.Tests.csproj -c Release
+
+      - name: Build Windows app
+        run: dotnet build Receiver/Windows/src/CastLogger.Windows/CastLogger.Windows.csproj -c Release
+
+  windows-legacy:
+    name: Windows receiver core (.NET 6 legacy)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+
+      - name: Test legacy harness
+        run: dotnet run --project Receiver/Windows/tests/CastLogger.Core.Tests/CastLogger.Core.Tests.Legacy.csproj -c Release
+
+      - name: Build legacy Windows app
+        run: dotnet build Receiver/Windows/src/CastLogger.Windows/CastLogger.Windows.Legacy.csproj -c Release

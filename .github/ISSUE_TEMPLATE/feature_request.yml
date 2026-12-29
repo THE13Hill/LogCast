@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a capability for the sender, a receiver, or the protocol
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project is deliberately narrow: an outbound, fire-and-forget multicast
+        sender and the receivers that make it usable. Requests that add acknowledgement,
+        retries, or a reliable transport change its purpose and are unlikely to be
+        accepted — but a well-argued case is always worth reading.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you unable to do today, and in what setup?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen instead? Name the component you expect to change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including anything outside the sender — a receiver-side change, a different tool, a capture.
+    validations:
+      required: false
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: Would this change the wire format?
+      options:
+        - "No"
+        - "Yes — needs a protocol version bump"
+        - "Not sure"
+    validations:
+      required: true
