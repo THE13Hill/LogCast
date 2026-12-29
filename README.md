@@ -193,6 +193,9 @@ The bundled receivers default to `238.2.3.8:2380` with the flipped obfuscation e
 
 Third-party receivers only need [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 
+Both bundled receivers treat the source list as history rather than a live view:
+a row appears only after a datagram from that source decodes, dims but is never removed when the source goes quiet, and active sources stay above quiet ones. A tester can leave a capture running overnight and still read every source that took part in the morning.
+
 ## Wire format
 
 16-bit little-endian header, UTF-8 source identifier, payload, optional obfuscation. Segmentation starts above `maximumPayloadSize` (default 5 000 bytes); there is no message ID, total-segment count, checksum, or acknowledgement. See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the exact frame, the segment completion rule, and the byte-level transform.

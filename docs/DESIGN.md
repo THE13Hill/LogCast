@@ -113,6 +113,40 @@ Consequences worth designing around:
 - **Loss is per receiver.** With no acknowledgement there is no shared truth: two
   windows on the same group can legitimately differ by a few lines.
 
+## Receiver presentation model
+
+Both receivers draw one list of sources and one log window per source. The list is
+the part a tester watches for hours, so its rules are fixed rather than
+configuration:
+
+| State | Entered when | Appearance | Where it sits |
+|---|---|---|---|
+| Pending | a source was added by name | dim label, no address, empty meter | quiet block |
+| Active | a datagram from it decoded less than the offline threshold ago | full label colour, meter scaled by the last 5 s of traffic | active block |
+| Quiet | no decoded datagram for the offline threshold (default 150 s) | dim label (`secondaryLabelColor` / `GrayText`), meter empty | quiet block |
+
+Three rules follow from those states:
+
+- **A row exists only for data that decoded.** Registration happens on accepted
+  delivery, so a payload that fails the key, the frame, or the segment rule never
+  invents a source. Pending rows are the one exception, and they stay visibly dim
+  until real traffic proves them.
+- **Rows are never removed inside a session.** Crossing the threshold changes
+  colour only. A tester who starts a flow in the evening and reads it in the
+  morning must still see every source that participated, including the ones that
+  finished hours earlier; removal would silently erase the record of the run.
+- **Active above quiet, both stable.** The list is a stable partition of one
+  arrival order: a returning source is appended to the end of the active block,
+  and everything else keeps its relative position. Ordering by "most recent
+  activity" would reorder the whole list on every packet, which both makes rows
+  move under the pointer and destroys the reading position of the quiet block.
+
+The state machine is re-evaluated once a second, so a row dims within about a
+second of crossing the threshold without any user action. Because the registry is
+keyed on the identifier rather than the address, a source that comes back on a
+new IP keeps its row and its log window; only its place in the active block
+changes.
+
 ## Public API
 
 ```mermaid

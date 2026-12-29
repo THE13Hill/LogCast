@@ -39,8 +39,16 @@ runs at a time: `CastApplicationInstanceLock` takes an advisory `flock` before
 ## Using it
 
 - **Source list** — one row per source identifier with its last known IP and a
-  four-block activity meter. Sources stay visible after they go quiet (default
-  offline threshold 150 s, configurable) and are ordered newest activity first.
+  four-block activity meter. A row appears only when a datagram from that source
+  arrives **and decodes**; traffic that fails to decode never creates one. **Add**
+  registers a source by name before it has ever spoken: the row waits dim, with
+  no IP, until its first decoded message. Rows are never removed during a
+  session — once a source has been quiet for longer than the offline threshold
+  (150 s by default, 1 s – 86 400 s in Settings) its row dims to the secondary
+  label colour and its meter empties; the next decoded message brings the full
+  colour back. Active rows always sit above quiet ones, and both blocks keep a
+  stable order, so one busy source never makes the other rows jump. A capture
+  left running overnight therefore still lists every source that ever spoke.
   Double-click a row, or right-click → Enter logs, to open its window.
 - **Log window** — one window per source, retained size and position across
   sources and launches. **Pause display** stops rendering while reception

@@ -56,6 +56,21 @@ build exists for a fixed machine, not for general use.
    blocks multicast delivers nothing.
 3. Double-click a source, or right-click → **Enter logs**, to open its window.
 
+## Source list
+
+A row exists for a source only after one of its datagrams has been received and
+decoded; undecodable traffic is counted in the diagnostics but never becomes a
+row. **Add source** registers a name before it has ever been heard from, and that
+row stays gray with a zeroed meter until the first decoded message.
+
+Rows are never removed. When a source has been silent for longer than the offline
+timeout (150 s by default, 1–86 400 s in settings) its row turns gray
+(`GrayText`), the tooltip reports `offline`, and the meter empties; the next
+decoded message restores it. Active rows always sit above offline ones, each
+block keeping a stable order, so a busy source does not make the others move.
+Leaving the receiver listening overnight therefore keeps every source that ever
+spoke in the list, with only the live ones at the top.
+
 Settings and window placement are stored per user under
 `%LOCALAPPDATA%\CastLogger` (`settings.json`, `logger-window.json`). Diagnostic
 records live beside them under `Logs`, bounded to a 2 MiB current file plus four

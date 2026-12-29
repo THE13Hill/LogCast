@@ -27,9 +27,17 @@ itself to confirm the local multicast path.
 
 ## What both receivers do
 
-- List sources that have delivered traffic, newest activity first, with the
-  source IP and a rolling activity meter; sources age out after a quiet period
-  rather than disappearing on the first missed datagram.
+- Keep one source list per session, showing each source with its last known IP
+  and a four-block activity meter. A row appears only after a datagram from that
+  source has been received **and decoded**; a payload that fails to decode
+  creates no row. Both receivers can also add a source by name before it has ever
+  sent anything, and that row waits dim, without an IP, until traffic arrives.
+- Never remove a row. Past the offline threshold (150 s by default, configurable
+  from 1 s to 86 400 s) the row fades to the dim label colour and its meter
+  empties, and the next decoded message returns it to full colour. Active sources
+  always sort above quiet ones, each block keeping a stable internal order, so a
+  source that resumes never reshuffles the rest of the list. A run that spans a
+  night still shows every source that ever spoke, with the live ones on top.
 - Open one log window per selected source, keeping each source's own stream.
 - Reassemble fragmented messages with the protocol's "next frame starts a new
   message" rule, so a truncated message is shown as the fragments that arrived.

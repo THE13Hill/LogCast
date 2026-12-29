@@ -8,6 +8,10 @@ start/send/stop lifecycle. It does not persist configuration or source identity,
 and it performs no work on behalf of a receiver: no retransmission, no
 acknowledgement, no reassembly.
 
+The receiver side has its own presentation contract further down. It is a
+receiver behaviour, deliberately not part of the wire contract, so a third-party
+receiver may present sources differently and still interoperate.
+
 ## Cases
 
 | ID | Scenario | Expected result |
@@ -27,6 +31,21 @@ acknowledgement, no reassembly.
 | LC-13 | `interfaceName` names an interface the host cannot use | `start` fails with an interface error; the descriptor is closed |
 | LC-14 | Non-ASCII source identifier | Framing uses UTF-8 byte counts, matching what a strict receiver validates |
 
+## Receiver presentation cases
+
+These describe what a receiver must show; they are receiver behaviour, not wire
+rules, and both bundled receivers implement them the same way. The design
+rationale is in [`DESIGN.md`](DESIGN.md#receiver-presentation-model).
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| RC-01 | A datagram from an unknown source is received and decoded | A row for that source appears with its identifier, address, and meter, without user action |
+| RC-02 | A datagram arrives but fails to decode (frame, key, or segment rule) | No row is created and no activity is credited to that source |
+| RC-03 | A source is added by name before it has ever sent anything | A dim row with no address and an empty meter exists, and its log window can be opened |
+| RC-04 | A source stays silent for longer than the offline threshold | Its row remains in the list, dimmed, with an empty meter |
+| RC-05 | A quiet or pending source sends a decoded datagram | The row returns to full colour and joins the end of the active block |
+| RC-06 | A session runs for hours with sources starting and stopping | No row is ever removed; active rows are listed above quiet ones and each block keeps a stable order |
+
 ## Verification map
 
 Automated coverage lives in the sender suite and in both receiver suites, which
@@ -40,6 +59,8 @@ by any of them, so the cases that depend on a real network path are manual.
 | LC-05, LC-14 (receiver side) | `Receiver/macOS/CastLoggerTests` and `Receiver/Windows/tests`, which decode the same vectors |
 | LC-01, LC-08, LC-10 | Manual: creation is covered, but persistence policy and kernel send-buffer pressure are host and device concerns |
 | LC-09 | Manual on a device: entitlement, Local Network permission, LAN forwarding |
+| RC-01, RC-03, RC-04, RC-05, RC-06 | `Receiver/macOS/CastLoggerTests` (`CastLogSourceActivityRegistryTests`, `CastEntryListVCIntegrationTests`) and `Receiver/Windows/tests` (`SourceRegistry` ordering and offline ageing) |
+| RC-02 | `Receiver/macOS/CastLoggerTests` and `Receiver/Windows/tests` decode valid and invalid vectors; the row-appears-on-decode path is also exercised by `CastEntryListVCIntegrationTests` |
 
 ## Constraints
 

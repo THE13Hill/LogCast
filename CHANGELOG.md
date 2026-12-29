@@ -19,6 +19,14 @@ framework.
 
 ### Changed
 
+- **Receiver source list, documented** — `Receiver/README.md`, both receiver
+  READMEs, `docs/DESIGN.md` and `docs/SPEC.md` now state the actual behaviour: a
+  row appears only after a datagram from that source decodes, rows dim but are
+  never removed once the offline threshold passes, a returning source recovers its
+  colour at the end of the active block, and active sources sort above quiet ones.
+  The previous "newest activity first" and "age out" wording described neither
+  implementation and has been removed.
+
 - **Layout** — the sending side now lives under `Caster/`, next to `Receiver/`:
   sources, tests, demo host, Xcode project, and the project generator. The SwiftPM
   and CocoaPods manifests stay at the repository root, because SwiftPM resolves a
