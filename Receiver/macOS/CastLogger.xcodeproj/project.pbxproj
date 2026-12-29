@@ -1,0 +1,850 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+        D11000000000000000000001 /* CastLoggerCastTestService.m in Sources */ = {isa = PBXBuildFile; fileRef = D11000000000000000000003; };
+        D11000000000000000000002 /* CastLoggerCastTestServiceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = D11000000000000000000004; };
+		CF2000000000000000000001 /* CastLoggerDiagnosticService.m in Sources */ = {isa = PBXBuildFile; fileRef = CF1000000000000000000002 /* CastLoggerDiagnosticService.m */; };
+		CF2000000000000000000002 /* CastLoggerDiagnosticServiceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CF1000000000000000000004 /* CastLoggerDiagnosticServiceTests.m */; };
+		CF2000000000000000000003 /* CastLoggerDiagnosticIntegrationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CF1000000000000000000005 /* CastLoggerDiagnosticIntegrationTests.m */; };
+		CD2000000000000000000001 /* CastLoggerAppKitRecoveryTestSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = CD1000000000000000000002 /* CastLoggerAppKitRecoveryTestSupport.m */; };
+		CD2000000000000000000002 /* CastEntryListVCIntegrationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CD1000000000000000000003 /* CastEntryListVCIntegrationTests.m */; };
+		CB2000000000000000000001 /* CastRevControllerTestSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = CB1000000000000000000002 /* CastRevControllerTestSupport.m */; };
+		CA2000000000000000000001 /* CastRevNetworkEnvironment.m in Sources */ = {isa = PBXBuildFile; fileRef = CA1000000000000000000002 /* CastRevNetworkEnvironment.m */; };
+		CA2000000000000000000002 /* CastRevNetworkEnvironmentTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CA1000000000000000000004 /* CastRevNetworkEnvironmentTests.m */; };
+		CA2000000000000000000003 /* CastRevNetworkEnvironmentTestSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = CA1000000000000000000006 /* CastRevNetworkEnvironmentTestSupport.m */; };
+		CA2000000000000000000004 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA1000000000000000000007 /* SystemConfiguration.framework */; };
+		CA2000000000000000000005 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA1000000000000000000008 /* Network.framework */; };
+		C20000000000000000000002 /* CastLogEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* CastLogEntry.m */; };
+		C20000000000000000000004 /* CastLogExportSnapshot.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000004 /* CastLogExportSnapshot.m */; };
+		C20000000000000000000006 /* CastLogPresentationModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000006 /* CastLogPresentationModel.m */; };
+		C20000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m */; };
+		C20000000000000000000008 /* CastLogPresentationModelTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000008 /* CastLogPresentationModelTests.m */; };
+		C20000000000000000000009 /* CastRevSocketAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000A /* CastRevSocketAdapter.m */; };
+		C2000000000000000000000A /* CastRevSocketAdapterTestSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000C /* CastRevSocketAdapterTestSupport.m */; };
+		C2000000000000000000000B /* CastRevSocketAdapterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000D /* CastRevSocketAdapterTests.m */; };
+		C2000000000000000000000C /* CastRevControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000F /* CastRevControllerTests.m */; };
+		C40000000000000000000001 /* CastApplicationInstanceLock.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000004 /* CastApplicationInstanceLock.m */; };
+		C40000000000000000000002 /* CastApplicationInstanceLockTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000005 /* CastApplicationInstanceLockTests.m */; };
+		C40000000000000000000006 /* CastLoggerVCIntegrationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000007 /* CastLoggerVCIntegrationTests.m */; };
+		C60000000000000000000001 /* CastLoggerSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = C50000000000000000000002 /* CastLoggerSettingsStore.m */; };
+		C60000000000000000000002 /* CastLoggerSettingsPersistenceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C50000000000000000000003 /* CastLoggerSettingsPersistenceTests.m */; };
+		C80000000000000000000001 /* CastLogObfuscation.m in Sources */ = {isa = PBXBuildFile; fileRef = C70000000000000000000002 /* CastLogObfuscation.m */; };
+		CE2000000000000000000001 /* CastLogSourceActivityRegistry.m in Sources */ = {isa = PBXBuildFile; fileRef = CE1000000000000000000002 /* CastLogSourceActivityRegistry.m */; };
+		CE2000000000000000000002 /* CastLogSourceActivityRegistryTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CE1000000000000000000003 /* CastLogSourceActivityRegistryTests.m */; };
+		950CDC3D2B96EB3200E73359 /* Utilities.mm in Sources */ = {isa = PBXBuildFile; fileRef = 950CDC382B96EB3100E73359 /* Utilities.mm */; };
+		950CDC422B96EE8F00E73359 /* libz.1.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 950CDC412B96EE7A00E73359 /* libz.1.tbd */; };
+		9514E6C52B9717DC00BA7127 /* SettingPan.m in Sources */ = {isa = PBXBuildFile; fileRef = 9514E6C32B9717DC00BA7127 /* SettingPan.m */; };
+		9514E6C62B9717DC00BA7127 /* SettingPan.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9514E6C42B9717DC00BA7127 /* SettingPan.xib */; };
+		954D385B2B7375320064C59D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D385A2B7375320064C59D /* AppDelegate.m */; };
+		954D385D2B7375340064C59D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 954D385C2B7375340064C59D /* Assets.xcassets */; };
+		954D38602B7375340064C59D /* Main.xib in Resources */ = {isa = PBXBuildFile; fileRef = 954D385E2B7375340064C59D /* Main.xib */; };
+		954D38622B7375340064C59D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D38612B7375340064C59D /* main.m */; };
+		954D386D2B7375340064C59D /* CastLoggerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D386C2B7375340064C59D /* CastLoggerTests.m */; };
+		954D38772B7375340064C59D /* CastLoggerUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D38762B7375340064C59D /* CastLoggerUITests.m */; };
+		954D38792B7375340064C59D /* CastLoggerUITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D38782B7375340064C59D /* CastLoggerUITestsLaunchTests.m */; };
+		954D38882B737D0B0064C59D /* EntryListVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D38862B737D0B0064C59D /* EntryListVC.m */; };
+		954D38892B737D0B0064C59D /* EntryListVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 954D38872B737D0B0064C59D /* EntryListVC.xib */; };
+		954D388C2B738ABD0064C59D /* CastRevController.m in Sources */ = {isa = PBXBuildFile; fileRef = 954D388B2B738ABD0064C59D /* CastRevController.m */; };
+		9553984C2B74840D00569D8F /* CastLoggerVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 9553984A2B74840D00569D8F /* CastLoggerVC.m */; };
+		9553984D2B74840D00569D8F /* CastLoggerVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9553984B2B74840D00569D8F /* CastLoggerVC.xib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		954D38692B7375340064C59D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 954D384E2B7375320064C59D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 954D38552B7375320064C59D;
+			remoteInfo = CastLogger;
+		};
+		954D38732B7375340064C59D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 954D384E2B7375320064C59D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 954D38552B7375320064C59D;
+			remoteInfo = CastLogger;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+        D11000000000000000000005 /* CastLoggerCastTestService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerCastTestService.h; sourceTree = "<group>"; };
+        D11000000000000000000003 /* CastLoggerCastTestService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerCastTestService.m; sourceTree = "<group>"; };
+        D11000000000000000000004 /* CastLoggerCastTestServiceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerCastTestServiceTests.m; sourceTree = "<group>"; };
+		CF1000000000000000000001 /* CastLoggerDiagnosticService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerDiagnosticService.h; sourceTree = "<group>"; };
+		CF1000000000000000000002 /* CastLoggerDiagnosticService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerDiagnosticService.m; sourceTree = "<group>"; };
+		CF1000000000000000000003 /* CastLoggerDiagnosticService+Testing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CastLoggerDiagnosticService+Testing.h"; sourceTree = "<group>"; };
+		CF1000000000000000000004 /* CastLoggerDiagnosticServiceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerDiagnosticServiceTests.m; sourceTree = "<group>"; };
+		CF1000000000000000000005 /* CastLoggerDiagnosticIntegrationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerDiagnosticIntegrationTests.m; sourceTree = "<group>"; };
+		CD1000000000000000000001 /* CastLoggerAppKitRecoveryTestSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerAppKitRecoveryTestSupport.h; sourceTree = "<group>"; };
+		CD1000000000000000000002 /* CastLoggerAppKitRecoveryTestSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerAppKitRecoveryTestSupport.m; sourceTree = "<group>"; };
+		CD1000000000000000000003 /* CastEntryListVCIntegrationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastEntryListVCIntegrationTests.m; sourceTree = "<group>"; };
+		CB1000000000000000000001 /* CastRevControllerTestSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevControllerTestSupport.h; sourceTree = "<group>"; };
+		CB1000000000000000000002 /* CastRevControllerTestSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevControllerTestSupport.m; sourceTree = "<group>"; };
+		CA1000000000000000000001 /* CastRevNetworkEnvironment.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevNetworkEnvironment.h; sourceTree = "<group>"; };
+		CA1000000000000000000002 /* CastRevNetworkEnvironment.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevNetworkEnvironment.m; sourceTree = "<group>"; };
+		CA1000000000000000000003 /* CastRevNetworkEnvironment+Testing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CastRevNetworkEnvironment+Testing.h"; sourceTree = "<group>"; };
+		CA1000000000000000000004 /* CastRevNetworkEnvironmentTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevNetworkEnvironmentTests.m; sourceTree = "<group>"; };
+		CA1000000000000000000005 /* CastRevNetworkEnvironmentTestSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevNetworkEnvironmentTestSupport.h; sourceTree = "<group>"; };
+		CA1000000000000000000006 /* CastRevNetworkEnvironmentTestSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevNetworkEnvironmentTestSupport.m; sourceTree = "<group>"; };
+		CA1000000000000000000007 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		CA1000000000000000000008 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		C10000000000000000000001 /* CastLogEntry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogEntry.h; sourceTree = "<group>"; };
+		C10000000000000000000002 /* CastLogEntry.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogEntry.m; sourceTree = "<group>"; };
+		C10000000000000000000003 /* CastLogExportSnapshot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogExportSnapshot.h; sourceTree = "<group>"; };
+		C10000000000000000000004 /* CastLogExportSnapshot.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogExportSnapshot.m; sourceTree = "<group>"; };
+		C10000000000000000000005 /* CastLogPresentationModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogPresentationModel.h; sourceTree = "<group>"; };
+		C10000000000000000000006 /* CastLogPresentationModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogPresentationModel.m; sourceTree = "<group>"; };
+		C10000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogEntryAndExportSnapshotTests.m; sourceTree = "<group>"; };
+		C10000000000000000000008 /* CastLogPresentationModelTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogPresentationModelTests.m; sourceTree = "<group>"; };
+		C10000000000000000000009 /* CastRevSocketAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevSocketAdapter.h; sourceTree = "<group>"; };
+		C1000000000000000000000A /* CastRevSocketAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevSocketAdapter.m; sourceTree = "<group>"; };
+		C1000000000000000000000B /* CastRevSocketAdapterTestSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevSocketAdapterTestSupport.h; sourceTree = "<group>"; };
+		C1000000000000000000000C /* CastRevSocketAdapterTestSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevSocketAdapterTestSupport.m; sourceTree = "<group>"; };
+		C1000000000000000000000D /* CastRevSocketAdapterTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevSocketAdapterTests.m; sourceTree = "<group>"; };
+		C1000000000000000000000E /* CastRevController+Testing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CastRevController+Testing.h"; sourceTree = "<group>"; };
+		C1000000000000000000000F /* CastRevControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevControllerTests.m; sourceTree = "<group>"; };
+		C70000000000000000000001 /* CastLogObfuscation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogObfuscation.h; sourceTree = "<group>"; };
+		C70000000000000000000002 /* CastLogObfuscation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogObfuscation.m; sourceTree = "<group>"; };
+		CE1000000000000000000001 /* CastLogSourceActivityRegistry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogSourceActivityRegistry.h; sourceTree = "<group>"; };
+		CE1000000000000000000002 /* CastLogSourceActivityRegistry.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogSourceActivityRegistry.m; sourceTree = "<group>"; };
+		CE1000000000000000000003 /* CastLogSourceActivityRegistryTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogSourceActivityRegistryTests.m; sourceTree = "<group>"; };
+		950CDC372B96EB3100E73359 /* Utilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Utilities.h; sourceTree = "<group>"; };
+		950CDC382B96EB3100E73359 /* Utilities.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = Utilities.mm; sourceTree = "<group>"; };
+		950CDC412B96EE7A00E73359 /* libz.1.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.1.tbd; path = usr/lib/libz.1.tbd; sourceTree = SDKROOT; };
+		9514E6BE2B9716A500BA7127 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9514E6C22B9717DC00BA7127 /* SettingPan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SettingPan.h; sourceTree = "<group>"; };
+		9514E6C32B9717DC00BA7127 /* SettingPan.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SettingPan.m; sourceTree = "<group>"; };
+		9514E6C42B9717DC00BA7127 /* SettingPan.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingPan.xib; sourceTree = "<group>"; };
+		954D38562B7375320064C59D /* CastLogger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CastLogger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		954D38592B7375320064C59D /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		954D385A2B7375320064C59D /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		C40000000000000000000003 /* CastApplicationInstanceLock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastApplicationInstanceLock.h; sourceTree = "<group>"; };
+		C40000000000000000000004 /* CastApplicationInstanceLock.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastApplicationInstanceLock.m; sourceTree = "<group>"; };
+		C40000000000000000000005 /* CastApplicationInstanceLockTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastApplicationInstanceLockTests.m; sourceTree = "<group>"; };
+		C40000000000000000000007 /* CastLoggerVCIntegrationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerVCIntegrationTests.m; sourceTree = "<group>"; };
+		C50000000000000000000001 /* CastLoggerSettingsStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerSettingsStore.h; sourceTree = "<group>"; };
+		C50000000000000000000002 /* CastLoggerSettingsStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerSettingsStore.m; sourceTree = "<group>"; };
+		C50000000000000000000003 /* CastLoggerSettingsPersistenceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerSettingsPersistenceTests.m; sourceTree = "<group>"; };
+		954D385C2B7375340064C59D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		954D385F2B7375340064C59D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/Main.xib; sourceTree = "<group>"; };
+		954D38612B7375340064C59D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		954D38632B7375340064C59D /* CastLogger.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CastLogger.entitlements; sourceTree = "<group>"; };
+		954D38682B7375340064C59D /* CastLoggerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CastLoggerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		954D386C2B7375340064C59D /* CastLoggerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerTests.m; sourceTree = "<group>"; };
+		954D38722B7375340064C59D /* CastLoggerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CastLoggerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		954D38762B7375340064C59D /* CastLoggerUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerUITests.m; sourceTree = "<group>"; };
+		954D38782B7375340064C59D /* CastLoggerUITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerUITestsLaunchTests.m; sourceTree = "<group>"; };
+		954D38852B737D0B0064C59D /* EntryListVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EntryListVC.h; sourceTree = "<group>"; };
+		954D38862B737D0B0064C59D /* EntryListVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EntryListVC.m; sourceTree = "<group>"; };
+		954D38872B737D0B0064C59D /* EntryListVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EntryListVC.xib; sourceTree = "<group>"; };
+		954D388A2B738ABD0064C59D /* CastRevController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastRevController.h; sourceTree = "<group>"; };
+		954D388B2B738ABD0064C59D /* CastRevController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastRevController.m; sourceTree = "<group>"; };
+		955398492B74840D00569D8F /* CastLoggerVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerVC.h; sourceTree = "<group>"; };
+		9553984A2B74840D00569D8F /* CastLoggerVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerVC.m; sourceTree = "<group>"; };
+		9553984B2B74840D00569D8F /* CastLoggerVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CastLoggerVC.xib; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		954D38532B7375320064C59D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA2000000000000000000004 /* SystemConfiguration.framework in Frameworks */,
+				CA2000000000000000000005 /* Network.framework in Frameworks */,
+				950CDC422B96EE8F00E73359 /* libz.1.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D38652B7375340064C59D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D386F2B7375340064C59D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CF3000000000000000000001 /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (CF1000000000000000000001, CF1000000000000000000002, CF1000000000000000000003);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		950CDC362B96EAF400E73359 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				950CDC372B96EB3100E73359 /* Utilities.h */,
+				950CDC382B96EB3100E73359 /* Utilities.mm */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		950CDC402B96EE7A00E73359 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CA1000000000000000000007 /* SystemConfiguration.framework */,
+				CA1000000000000000000008 /* Network.framework */,
+				950CDC412B96EE7A00E73359 /* libz.1.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9514E6BD2B97164B00BA7127 /* Logger */ = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000001 /* CastLogEntry.h */,
+				C10000000000000000000002 /* CastLogEntry.m */,
+				C10000000000000000000003 /* CastLogExportSnapshot.h */,
+				C10000000000000000000004 /* CastLogExportSnapshot.m */,
+				C10000000000000000000005 /* CastLogPresentationModel.h */,
+				C10000000000000000000006 /* CastLogPresentationModel.m */,
+				955398492B74840D00569D8F /* CastLoggerVC.h */,
+				9553984A2B74840D00569D8F /* CastLoggerVC.m */,
+				9553984B2B74840D00569D8F /* CastLoggerVC.xib */,
+			);
+			path = Logger;
+			sourceTree = "<group>";
+		};
+		9514E6C02B97170200BA7127 /* CastReceiver */ = {
+			isa = PBXGroup;
+			children = (
+				D11000000000000000000005 /* CastLoggerCastTestService.h */,
+				D11000000000000000000003 /* CastLoggerCastTestService.m */,
+				CA1000000000000000000001 /* CastRevNetworkEnvironment.h */,
+				CA1000000000000000000002 /* CastRevNetworkEnvironment.m */,
+				CA1000000000000000000003 /* CastRevNetworkEnvironment+Testing.h */,
+				C70000000000000000000001 /* CastLogObfuscation.h */,
+				C70000000000000000000002 /* CastLogObfuscation.m */,
+				CE1000000000000000000001 /* CastLogSourceActivityRegistry.h */,
+				CE1000000000000000000002 /* CastLogSourceActivityRegistry.m */,
+				C10000000000000000000009 /* CastRevSocketAdapter.h */,
+				C1000000000000000000000A /* CastRevSocketAdapter.m */,
+				C1000000000000000000000E /* CastRevController+Testing.h */,
+				954D388A2B738ABD0064C59D /* CastRevController.h */,
+				954D388B2B738ABD0064C59D /* CastRevController.m */,
+			);
+			path = CastReceiver;
+			sourceTree = "<group>";
+		};
+		9514E6C12B97172A00BA7127 /* EntryMain */ = {
+			isa = PBXGroup;
+			children = (
+				954D38852B737D0B0064C59D /* EntryListVC.h */,
+				954D38862B737D0B0064C59D /* EntryListVC.m */,
+				954D38872B737D0B0064C59D /* EntryListVC.xib */,
+				9514E6C22B9717DC00BA7127 /* SettingPan.h */,
+				9514E6C32B9717DC00BA7127 /* SettingPan.m */,
+				9514E6C42B9717DC00BA7127 /* SettingPan.xib */,
+			);
+			path = EntryMain;
+			sourceTree = "<group>";
+		};
+		C50000000000000000000004 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				C50000000000000000000001 /* CastLoggerSettingsStore.h */,
+				C50000000000000000000002 /* CastLoggerSettingsStore.m */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		954D384D2B7375320064C59D = {
+			isa = PBXGroup;
+			children = (
+				954D38582B7375320064C59D /* CastLogger */,
+				954D386B2B7375340064C59D /* CastLoggerTests */,
+				954D38752B7375340064C59D /* CastLoggerUITests */,
+				954D38572B7375320064C59D /* Products */,
+				950CDC402B96EE7A00E73359 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		954D38572B7375320064C59D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				954D38562B7375320064C59D /* CastLogger.app */,
+				954D38682B7375340064C59D /* CastLoggerTests.xctest */,
+				954D38722B7375340064C59D /* CastLoggerUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		954D38582B7375320064C59D /* CastLogger */ = {
+			isa = PBXGroup;
+			children = (
+				CF3000000000000000000001 /* Diagnostics */,
+				C50000000000000000000004 /* Settings */,
+				9514E6C12B97172A00BA7127 /* EntryMain */,
+				9514E6C02B97170200BA7127 /* CastReceiver */,
+				9514E6BD2B97164B00BA7127 /* Logger */,
+				950CDC362B96EAF400E73359 /* Utilities */,
+				C40000000000000000000003 /* CastApplicationInstanceLock.h */,
+				C40000000000000000000004 /* CastApplicationInstanceLock.m */,
+				954D38592B7375320064C59D /* AppDelegate.h */,
+				954D385A2B7375320064C59D /* AppDelegate.m */,
+				954D385C2B7375340064C59D /* Assets.xcassets */,
+				954D38632B7375340064C59D /* CastLogger.entitlements */,
+				9514E6BE2B9716A500BA7127 /* Info.plist */,
+				954D385E2B7375340064C59D /* Main.xib */,
+				954D38612B7375340064C59D /* main.m */,
+			);
+			path = CastLogger;
+			sourceTree = "<group>";
+		};
+		954D386B2B7375340064C59D /* CastLoggerTests */ = {
+			isa = PBXGroup;
+			children = (
+				CF1000000000000000000004 /* CastLoggerDiagnosticServiceTests.m */,
+				CF1000000000000000000005 /* CastLoggerDiagnosticIntegrationTests.m */,
+				CD1000000000000000000001 /* CastLoggerAppKitRecoveryTestSupport.h */,
+				CD1000000000000000000002 /* CastLoggerAppKitRecoveryTestSupport.m */,
+				CD1000000000000000000003 /* CastEntryListVCIntegrationTests.m */,
+				CE1000000000000000000003 /* CastLogSourceActivityRegistryTests.m */,
+				CB1000000000000000000001 /* CastRevControllerTestSupport.h */,
+				CB1000000000000000000002 /* CastRevControllerTestSupport.m */,
+				CA1000000000000000000004 /* CastRevNetworkEnvironmentTests.m */,
+				CA1000000000000000000005 /* CastRevNetworkEnvironmentTestSupport.h */,
+				CA1000000000000000000006 /* CastRevNetworkEnvironmentTestSupport.m */,
+				D11000000000000000000004 /* CastLoggerCastTestServiceTests.m */,
+				C50000000000000000000003 /* CastLoggerSettingsPersistenceTests.m */,
+				C40000000000000000000005 /* CastApplicationInstanceLockTests.m */,
+				C40000000000000000000007 /* CastLoggerVCIntegrationTests.m */,
+				C1000000000000000000000F /* CastRevControllerTests.m */,
+				C1000000000000000000000B /* CastRevSocketAdapterTestSupport.h */,
+				C1000000000000000000000C /* CastRevSocketAdapterTestSupport.m */,
+				C1000000000000000000000D /* CastRevSocketAdapterTests.m */,
+				C10000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m */,
+				C10000000000000000000008 /* CastLogPresentationModelTests.m */,
+				954D386C2B7375340064C59D /* CastLoggerTests.m */,
+			);
+			path = CastLoggerTests;
+			sourceTree = "<group>";
+		};
+		954D38752B7375340064C59D /* CastLoggerUITests */ = {
+			isa = PBXGroup;
+			children = (
+				954D38762B7375340064C59D /* CastLoggerUITests.m */,
+				954D38782B7375340064C59D /* CastLoggerUITestsLaunchTests.m */,
+			);
+			path = CastLoggerUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		954D38552B7375320064C59D /* CastLogger */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 954D387C2B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLogger" */;
+			buildPhases = (
+				954D38522B7375320064C59D /* Sources */,
+				954D38532B7375320064C59D /* Frameworks */,
+				954D38542B7375320064C59D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CastLogger;
+			productName = CastLogger;
+			productReference = 954D38562B7375320064C59D /* CastLogger.app */;
+			productType = "com.apple.product-type.application";
+		};
+		954D38672B7375340064C59D /* CastLoggerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 954D387F2B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLoggerTests" */;
+			buildPhases = (
+				954D38642B7375340064C59D /* Sources */,
+				954D38652B7375340064C59D /* Frameworks */,
+				954D38662B7375340064C59D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				954D386A2B7375340064C59D /* PBXTargetDependency */,
+			);
+			name = CastLoggerTests;
+			productName = CastLoggerTests;
+			productReference = 954D38682B7375340064C59D /* CastLoggerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		954D38712B7375340064C59D /* CastLoggerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 954D38822B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLoggerUITests" */;
+			buildPhases = (
+				954D386E2B7375340064C59D /* Sources */,
+				954D386F2B7375340064C59D /* Frameworks */,
+				954D38702B7375340064C59D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				954D38742B7375340064C59D /* PBXTargetDependency */,
+			);
+			name = CastLoggerUITests;
+			productName = CastLoggerUITests;
+			productReference = 954D38722B7375340064C59D /* CastLoggerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		954D384E2B7375320064C59D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					954D38552B7375320064C59D = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					954D38672B7375340064C59D = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 954D38552B7375320064C59D;
+					};
+					954D38712B7375340064C59D = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 954D38552B7375320064C59D;
+					};
+				};
+			};
+			buildConfigurationList = 954D38512B7375320064C59D /* Build configuration list for PBXProject "CastLogger" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 954D384D2B7375320064C59D;
+			productRefGroup = 954D384D2B7375320064C59D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				954D38552B7375320064C59D /* CastLogger */,
+				954D38672B7375340064C59D /* CastLoggerTests */,
+				954D38712B7375340064C59D /* CastLoggerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		954D38542B7375320064C59D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				954D385D2B7375340064C59D /* Assets.xcassets in Resources */,
+				9553984D2B74840D00569D8F /* CastLoggerVC.xib in Resources */,
+				954D38602B7375340064C59D /* Main.xib in Resources */,
+				9514E6C62B9717DC00BA7127 /* SettingPan.xib in Resources */,
+				954D38892B737D0B0064C59D /* EntryListVC.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D38662B7375340064C59D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D38702B7375340064C59D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		954D38522B7375320064C59D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF2000000000000000000001 /* CastLoggerDiagnosticService.m in Sources */,
+				CA2000000000000000000001 /* CastRevNetworkEnvironment.m in Sources */,
+				C80000000000000000000001 /* CastLogObfuscation.m in Sources */,
+				CE2000000000000000000001 /* CastLogSourceActivityRegistry.m in Sources */,
+				C60000000000000000000001 /* CastLoggerSettingsStore.m in Sources */,
+				C40000000000000000000001 /* CastApplicationInstanceLock.m in Sources */,
+				C20000000000000000000009 /* CastRevSocketAdapter.m in Sources */,
+				C20000000000000000000002 /* CastLogEntry.m in Sources */,
+				C20000000000000000000004 /* CastLogExportSnapshot.m in Sources */,
+				C20000000000000000000006 /* CastLogPresentationModel.m in Sources */,
+				954D38622B7375340064C59D /* main.m in Sources */,
+				954D385B2B7375320064C59D /* AppDelegate.m in Sources */,
+				950CDC3D2B96EB3200E73359 /* Utilities.mm in Sources */,
+				D11000000000000000000001 /* CastLoggerCastTestService.m in Sources */,
+				954D388C2B738ABD0064C59D /* CastRevController.m in Sources */,
+				9514E6C52B9717DC00BA7127 /* SettingPan.m in Sources */,
+				954D38882B737D0B0064C59D /* EntryListVC.m in Sources */,
+				9553984C2B74840D00569D8F /* CastLoggerVC.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D38642B7375340064C59D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF2000000000000000000002 /* CastLoggerDiagnosticServiceTests.m in Sources */,
+				CF2000000000000000000003 /* CastLoggerDiagnosticIntegrationTests.m in Sources */,
+				CD2000000000000000000001 /* CastLoggerAppKitRecoveryTestSupport.m in Sources */,
+				CD2000000000000000000002 /* CastEntryListVCIntegrationTests.m in Sources */,
+				CE2000000000000000000002 /* CastLogSourceActivityRegistryTests.m in Sources */,
+				CB2000000000000000000001 /* CastRevControllerTestSupport.m in Sources */,
+				CA2000000000000000000002 /* CastRevNetworkEnvironmentTests.m in Sources */,
+				CA2000000000000000000003 /* CastRevNetworkEnvironmentTestSupport.m in Sources */,
+				D11000000000000000000002 /* CastLoggerCastTestServiceTests.m in Sources */,
+				C60000000000000000000002 /* CastLoggerSettingsPersistenceTests.m in Sources */,
+				C40000000000000000000002 /* CastApplicationInstanceLockTests.m in Sources */,
+				C40000000000000000000006 /* CastLoggerVCIntegrationTests.m in Sources */,
+				C2000000000000000000000C /* CastRevControllerTests.m in Sources */,
+				C2000000000000000000000A /* CastRevSocketAdapterTestSupport.m in Sources */,
+				C2000000000000000000000B /* CastRevSocketAdapterTests.m in Sources */,
+				C20000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m in Sources */,
+				C20000000000000000000008 /* CastLogPresentationModelTests.m in Sources */,
+				954D386D2B7375340064C59D /* CastLoggerTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		954D386E2B7375340064C59D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				954D38772B7375340064C59D /* CastLoggerUITests.m in Sources */,
+				954D38792B7375340064C59D /* CastLoggerUITestsLaunchTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		954D386A2B7375340064C59D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 954D38552B7375320064C59D /* CastLogger */;
+			targetProxy = 954D38692B7375340064C59D /* PBXContainerItemProxy */;
+		};
+		954D38742B7375340064C59D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 954D38552B7375320064C59D /* CastLogger */;
+			targetProxy = 954D38732B7375340064C59D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		954D385E2B7375340064C59D /* Main.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				954D385F2B7375340064C59D /* Base */,
+			);
+			name = Main.xib;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		954D387A2B7375340064C59D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		954D387B2B7375340064C59D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		954D387D2B7375340064C59D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CastLogger/CastLogger.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CastLogger/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLogger;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		954D387E2B7375340064C59D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CastLogger/CastLogger.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CastLogger/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainNibFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLogger;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		954D38802B7375340064C59D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F596855BRX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLoggerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CastLogger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CastLogger";
+			};
+			name = Debug;
+		};
+		954D38812B7375340064C59D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F596855BRX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLoggerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CastLogger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CastLogger";
+			};
+			name = Release;
+		};
+		954D38832B7375340064C59D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F596855BRX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLoggerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = CastLogger;
+			};
+			name = Debug;
+		};
+		954D38842B7375340064C59D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F596855BRX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raintan.CastLoggerUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = CastLogger;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		954D38512B7375320064C59D /* Build configuration list for PBXProject "CastLogger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				954D387A2B7375340064C59D /* Debug */,
+				954D387B2B7375340064C59D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		954D387C2B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLogger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				954D387D2B7375340064C59D /* Debug */,
+				954D387E2B7375340064C59D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		954D387F2B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLoggerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				954D38802B7375340064C59D /* Debug */,
+				954D38812B7375340064C59D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		954D38822B7375340064C59D /* Build configuration list for PBXNativeTarget "CastLoggerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				954D38832B7375340064C59D /* Debug */,
+				954D38842B7375340064C59D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 954D384E2B7375320064C59D /* Project object */;
+}

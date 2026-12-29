@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="22505" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="22505"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="EntryListVC">
+            <connections>
+                <outlet property="_addBtn" destination="q28-JE-8Xi" id="yPk-lX-TRm"/>
+                <outlet property="_startBtn" destination="f5M-IP-AOc" id="VQ6-aw-Ifl"/>
+                <outlet property="_stopBtn" destination="PIZ-C0-Xz2" id="c4V-wJ-Yy1"/>
+                <outlet property="_tableView" destination="jXC-5B-vH4" id="qHN-2y-2Ik"/>
+                <outlet property="_tbHeader" destination="yUF-eb-SdH" id="fk7-gT-20l"/>
+                <outlet property="view" destination="Hz6-mo-xeY" id="0bl-1N-x8E"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="Hz6-mo-xeY">
+            <rect key="frame" x="0.0" y="0.0" width="377" height="519"/>
+            <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <scrollView fixedFrame="YES" autohidesScrollers="YES" horizontalLineScroll="24" horizontalPageScroll="10" verticalLineScroll="24" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Set-2D-4hc">
+                    <rect key="frame" x="0.0" y="0.0" width="377" height="444"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <clipView key="contentView" id="SWY-gO-vm3">
+                        <rect key="frame" x="1" y="1" width="375" height="442"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" multipleSelection="NO" autosaveColumns="NO" rowHeight="24" headerView="yUF-eb-SdH" id="jXC-5B-vH4" customClass="CastLogSourceTableView">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="414"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <size key="intercellSpacing" width="17" height="0.0"/>
+                                <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                <tableColumns>
+                                    <tableColumn identifier="AutomaticTableColumnIdentifier.0" width="263" minWidth="40" maxWidth="1000" id="l0D-Nz-oOO">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" title="Text Cell" id="ovi-9H-4gq">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                    </tableColumn>
+                                    <tableColumn identifier="AutomaticTableColumnIdentifier.1" width="83" minWidth="40" maxWidth="1000" id="hUH-Sa-VXt">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" title="Text Cell" id="fzl-RS-BST">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                    </tableColumn>
+                                </tableColumns>
+                                <connections>
+                                    <outlet property="dataSource" destination="-2" id="ByK-nF-zhd"/>
+                                    <outlet property="delegate" destination="-2" id="Wk8-du-lAD"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                    </clipView>
+                    <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="BLl-dD-xjb">
+                        <rect key="frame" x="1" y="428" width="375" height="15"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </scroller>
+                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="Bjh-HL-hgH">
+                        <rect key="frame" x="224" y="17" width="15" height="102"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </scroller>
+                    <tableHeaderView key="headerView" wantsLayer="YES" id="yUF-eb-SdH">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="28"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tableHeaderView>
+                </scrollView>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f5M-IP-AOc">
+                    <rect key="frame" x="20" y="465" width="95" height="34"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="square" title="Start" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="mjt-TP-gHa">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="_startListenLogCast:" target="-2" id="Pti-I5-e7j"/>
+                    </connections>
+                </button>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PIZ-C0-Xz2">
+                    <rect key="frame" x="141" y="465" width="95" height="34"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="square" title="Stop" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="qF3-CI-QJk">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="_stopLogger:" target="-2" id="7JX-dt-1Si"/>
+                    </connections>
+                </button>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="q28-JE-8Xi">
+                    <rect key="frame" x="262" y="465" width="95" height="34"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="square" title="Add" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="VlN-0l-Mmm">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="_addCaster:" target="-2" id="ljo-VC-zQc"/>
+                    </connections>
+                </button>
+            </subviews>
+            <connections>
+                <outlet property="menu" destination="GtF-Ya-xsl" id="Tbb-Hg-4Bb"/>
+            </connections>
+            <point key="canvasLocation" x="-148" y="254"/>
+        </customView>
+        <menu title="Main Menu" systemMenu="main" id="GtF-Ya-xsl">
+            <items>
+                <menuItem title="CastLogger" id="OAb-Sk-Rud">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="CastLogger" systemMenu="apple" id="Pfx-6E-sa8">
+                        <items>
+                            <menuItem title="About CastLogger" id="dFi-M4-K92">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="orderFrontStandardAboutPanel:" target="-1" id="Dmf-Hs-HO6"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Preferences…" keyEquivalent="," id="VtK-dw-bUk">
+                                <connections>
+                                    <action selector="_settings:" target="-2" id="ofU-h4-CAb"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="aW7-TJ-gQ7"/>
+                            <menuItem title="Quit CastLogger" keyEquivalent="q" id="Sn3-Xa-Hh4">
+                                <connections>
+                                    <action selector="terminate:" target="-1" id="8xf-az-4hk"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="File" id="P7e-Fg-Ow5">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="File" id="I4B-2t-TyW">
+                        <items>
+                            <menuItem title="Export current log" keyEquivalent="w" id="QFm-6u-aV6"/>
+                            <menuItem isSeparatorItem="YES" id="WZc-3k-rWA"/>
+                            <menuItem title="Automatically export when stop" alternate="YES" keyEquivalent="s" id="zwb-SG-NBe"/>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Help" id="vrZ-P7-psG">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Help" systemMenu="help" id="KDn-47-y6z">
+                        <items>
+                            <menuItem title="CastLogger Help" keyEquivalent="?" id="JMI-p5-Aya">
+                                <connections>
+                                    <action selector="showHelp:" target="-1" id="AtF-nS-j5E"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="101" y="-174"/>
+        </menu>
+    </objects>
+</document>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="22689"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="SettingPan">
+            <connections>
+                <outlet property="_browseBtn" destination="browse-button" id="browse-outlet"/>
+                <outlet property="_cancelBtn" destination="cancel-button" id="cancel-outlet"/>
+                <outlet property="_connectionSection" destination="connection-section" id="connection-outlet"/>
+                <outlet property="_enctyptedSwitch" destination="encrypted-switch" id="encrypted-outlet"/>
+                <outlet property="_encryptionKeyTextfld" destination="encryption-key" id="encryption-key-outlet"/>
+                <outlet property="_exportPathTextfld" destination="export-path" id="export-path-outlet"/>
+                <outlet property="_exportSection" destination="export-section" id="export-section-outlet"/>
+                <outlet property="_groupPortTextfld" destination="group-port" id="port-outlet"/>
+                <outlet property="_groupTextfld" destination="group-address" id="group-outlet"/>
+                <outlet property="_okayBtn" destination="save-button" id="save-outlet"/>
+                <outlet property="_resetEncryptionKeyBtn" destination="reset-key-button" id="reset-key-outlet"/>
+                <outlet property="_useDefaultBtn" destination="default-button" id="default-outlet"/>
+                <outlet property="view" destination="settings-root" id="view-outlet"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="settings-root">
+            <rect key="frame" x="0.0" y="0.0" width="640" height="580"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <subviews>
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="connection-title">
+                    <rect key="frame" x="24" y="532" width="180" height="24"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Connection" id="connection-title-cell">
+                        <font key="font" metaFont="systemBold" size="16"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="connection-section">
+                    <rect key="frame" x="24" y="202" width="592" height="316"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <subviews>
+                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="group-label">
+                            <rect key="frame" x="24" y="274" width="100" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Group" id="group-label-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="group-address">
+                            <rect key="frame" x="144" y="273" width="304" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" title="238.2.3.8" placeholderString="238.2.3.8" drawsBackground="YES" id="group-address-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="port-label">
+                            <rect key="frame" x="24" y="238" width="100" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Port" id="port-label-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="group-port">
+                            <rect key="frame" x="144" y="237" width="160" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" title="2380" placeholderString="2380" drawsBackground="YES" id="group-port-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="encryption-label">
+                            <rect key="frame" x="24" y="202" width="100" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Encryption" id="encryption-label-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" baseWritingDirection="leftToRight" alignment="left" state="on" translatesAutoresizingMaskIntoConstraints="NO" id="encrypted-switch">
+                            <rect key="frame" x="142" y="201" width="42" height="25"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </switch>
+                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="encryption-key-label">
+                            <rect key="frame" x="24" y="166" width="110" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="New Key" id="encryption-key-label-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <secureTextField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="encryption-key">
+                            <rect key="frame" x="144" y="165" width="278" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <secureTextFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" placeholderString="Leave blank to keep current key" drawsBackground="YES" id="encryption-key-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </secureTextFieldCell>
+                        </secureTextField>
+                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="reset-key-button">
+                            <rect key="frame" x="430" y="165" width="150" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <buttonCell key="cell" type="square" title="Reset to Default" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="reset-key-button-cell">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="_resetEncryptionKey:" target="-2" id="reset-key-action"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </customView>
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="export-title">
+                    <rect key="frame" x="24" y="166" width="180" height="24"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Log Export" id="export-title-cell">
+                        <font key="font" metaFont="systemBold" size="16"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="export-section">
+                    <rect key="frame" x="24" y="76" width="592" height="78"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <subviews>
+                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="export-label">
+                            <rect key="frame" x="24" y="27" width="100" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" selectable="NO" editable="NO" borderStyle="none" drawsBackground="NO" title="Destination" id="export-label-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="export-path">
+                            <rect key="frame" x="126" y="27" width="286" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="NO" borderStyle="bezel" drawsBackground="YES" id="export-path-cell">
+                                <font key="font" metaFont="system" size="14"/>
+                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="browse-button">
+                            <rect key="frame" x="420" y="27" width="72" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <buttonCell key="cell" type="square" title="Browse" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="browse-button-cell">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="_browsePath:" target="-2" id="browse-action"/>
+                            </connections>
+                        </button>
+                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="default-button">
+                            <rect key="frame" x="498" y="27" width="82" height="24"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                            <buttonCell key="cell" type="square" title="Use Default" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="default-button-cell">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="_useDefaultPath:" target="-2" id="default-action"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </customView>
+                <box verticalHuggingPriority="750" fixedFrame="YES" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="action-separator">
+                    <rect key="frame" x="24" y="57" width="592" height="5"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                </box>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cancel-button">
+                    <rect key="frame" x="444" y="18" width="82" height="28"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <buttonCell key="cell" type="square" title="Cancel" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cancel-button-cell">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="_cancel:" target="-2" id="cancel-action"/>
+                    </connections>
+                </button>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="save-button">
+                    <rect key="frame" x="534" y="18" width="82" height="28"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <buttonCell key="cell" type="square" title="Save" bezelStyle="shadowlessSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="save-button-cell">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="_okay:" target="-2" id="save-action"/>
+                    </connections>
+                </button>
+            </subviews>
+            <point key="canvasLocation" x="139" y="110.5"/>
+        </customView>
+    </objects>
+</document>
