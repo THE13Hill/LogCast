@@ -9,6 +9,7 @@
     <Version>1.1.3</Version>
     <Product>CastLogger</Product>
     <Description>Windows multicast log receiver</Description>
+    <ApplicationIcon>CastLogger.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../CastLogger.Core/CastLogger.Core.csproj" />

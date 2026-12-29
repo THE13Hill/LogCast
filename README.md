@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="LogCast icon">
+</p>
+
 # LogCast
 
 [![CI](https://github.com/THE13Hill/LogCast/actions/workflows/ci.yml/badge.svg)](https://github.com/THE13Hill/LogCast/actions/workflows/ci.yml)

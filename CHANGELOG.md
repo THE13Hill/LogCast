@@ -12,6 +12,10 @@ framework.
 - **Topology diagrams** — the README and `docs/DESIGN.md` now show one source to
   many receivers and many sources to many receivers, with example host addresses
   and multicast groups, and state what the fan-out costs the sender (nothing).
+- **Project icon** — an upside-down signal mark whose dot is the word `Log`, black
+  field and orange mark. Used by the demo app, the macOS receiver (rounded plate
+  and full 16–1024 px set) and the Windows receiver (multi-size `.ico` on the
+  executable), and shown at the top of the README.
 
 ### Changed
 
