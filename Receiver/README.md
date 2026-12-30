@@ -44,8 +44,11 @@ itself to confirm the local multicast path.
   now, not a backlog to page through.
 - Reassemble fragmented messages with the protocol's "next frame starts a new
   message" rule, so a truncated message is shown as the fragments that arrived.
-- Pause the display without pausing reception; follow the tail, or scroll back
-  without incoming text pulling the page forward again.
+- Pause the display without pausing reception; follow the tail, or scroll back.
+- Follow the tail as updates arrive. macOS paces a batch into two to four steps so
+  the text slides, and leaves a reader who scrolled back alone; Windows reveals
+  each one-second batch in one step and returns to the tail while `Now` is
+  checked, which is how a Windows application normally reads a growing pane.
 - Find (literal, case-insensitive, repeatable) and Filter (whole matching
   entries) without destroying the buffered text.
 - Export the buffer as UTF-8 with LF line endings, then clear only what was
