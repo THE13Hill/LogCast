@@ -38,7 +38,10 @@ itself to confirm the local multicast path.
   always sort above quiet ones, each block keeping a stable internal order, so a
   source that resumes never reshuffles the rest of the list. A run that spans a
   night still shows every source that ever spoke, with the live ones on top.
-- Open one log window per selected source, keeping each source's own stream.
+- Open one log window per selected source, keeping each source's own stream. The
+  window shows live traffic from the moment it opens: entries that arrived while
+  it was closed are not replayed, so what you read is what the source is saying
+  now, not a backlog to page through.
 - Reassemble fragmented messages with the protocol's "next frame starts a new
   message" rule, so a truncated message is shown as the fragments that arrived.
 - Pause the display without pausing reception; follow the tail, or scroll back.

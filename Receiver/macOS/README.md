@@ -51,11 +51,12 @@ runs at a time: `CastApplicationInstanceLock` takes an advisory `flock` before
   left running overnight therefore still lists every source that ever spoke.
   Double-click a row, or right-click → Enter logs, to open its window.
 - **Log window** — one window per source, retained size and position across
-  sources and launches. **Pause display** stops rendering while reception
-  continues; **Now** returns to the tail; **Find** steps through literal
-  case-insensitive matches; **Filter** narrows to whole matching entries. Edits
-  to the query do not take effect until submitted, and Back leaves the page
-  without discarding the buffer.
+  sources and launches. It opens empty and follows live from that moment: lines
+  that arrived while it was closed are not replayed. **Pause display** stops
+  rendering while reception continues; **Now** returns to the tail; **Find**
+  steps through literal case-insensitive matches; **Filter** narrows to whole
+  matching entries. Edits to the query do not take effect until submitted, and
+  Back leaves the page without discarding the buffer.
 - **Export** — writes the buffered entries as UTF-8 with LF separators, then
   clears only the snapshot that was captured. The folder defaults to
   `~/Downloads` and can be changed with a security-scoped bookmark.
