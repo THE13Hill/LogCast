@@ -21,6 +21,12 @@ The parts are not novel — multicast, UDP, a 16-bit header. What was missing wa
 | **One to many** | Receivers join a group; the sender is unaware of how many exist or where they are. |
 | **Topology-tolerant** | No routable peer address is required, which is what makes it work inside packet-tunnel and VPN sessions where unicast discovery fails. |
 
+<p align="center">
+  <img src="docs/images/demo.gif" width="720" alt="LogCast Sender in the simulator streaming diagnostic lines to CastLogger on macOS, followed by the receiver source list, log window, find, filter and quit flow">
+</p>
+
+<p align="center"><sub>Sender in the simulator on the left, CastLogger on macOS on the right: lines land as they are logged, then the receiver's source list, log window, find, filter and quit flow (log contents blurred).</sub></p>
+
 ## Why not unicast or Bonjour
 
 Most remote-logging tools assume either a discoverable peer (Bonjour) or a known unicast address. Neither holds in the environments this was built for: the sender may sit inside a tunnel with no reachable peer, the receiving machines change, and the app is often a release build with no debug server.
