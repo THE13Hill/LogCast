@@ -25,7 +25,7 @@ trap 'rm -f "$listing"' EXIT
 find "$root" \
   \( -path "$root/.build" -o -path "$root/.git" -o -name xcuserdata -o -name bin -o -name obj \) -prune -o \
   -type f \( -name '*.h' -o -name '*.m' -o -name '*.mm' -o -name '*.swift' -o -name '*.cs' \
-             -o -name '*.rb' -o -name '*.py' -o -name '*.sh' -o -name '*.cmd' -o -name '*.podspec' \) \
+             -o -name '*.rb' -o -name '*.py' -o -name '*.sh' -o -name '*.cmd' -o -name '*.c' -o -name '*.podspec' \) \
   -print > "$listing"
 
 while IFS= read -r file; do

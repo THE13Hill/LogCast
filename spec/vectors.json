@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "description": "Conformance vectors for the LogCast v1 wire format. Every implementation (Objective-C sender, .NET receiver, C core) must reproduce these bytes exactly.",
+  "header": {
+    "length": 8,
+    "fields": [
+      "sourceIdLength u16le",
+      "segmented u16le",
+      "segmentIndex u16le",
+      "payloadLength u16le"
+    ]
+  },
+  "transform": {
+    "algorithm": "flipped indexed-XOR",
+    "vectors": [
+      {
+        "name": "abcd-default-key",
+        "plain": "ABCD",
+        "key": "LogCast",
+        "cipherHex": "63796040"
+      },
+      {
+        "name": "flipped-codec-logcast",
+        "plain": "flipped-codec",
+        "key": "LogCast",
+        "cipherHex": "6b704b4c1c472b725569634a5b"
+      },
+      {
+        "name": "flipped-codec-custom",
+        "plain": "flipped-codec",
+        "key": "CustomKey42",
+        "cipherHex": "6f606a05324c2c7954423d8b60"
+      },
+      {
+        "name": "unicode-payload",
+        "plain": "日志 payload",
+        "key": "  密钥  ",
+        "cipherHex": "bf774d24c890587ef066c480358d"
+      }
+    ],
+    "wrap": {
+      "name": "wrap-768",
+      "length": 768,
+      "inputRule": "byte i = i & 0xff for i in 0..767",
+      "keyPattern": {
+        "first": 33,
+        "step": 1,
+        "modulus": 90,
+        "count": 300
+      },
+      "cipherSha256": "E5CC2D3842186D5F070FA8FC63B6AF17CA2C4E353B7386DB80B4878192A05489",
+      "cipherHex": "486d5c555d5d767f6f177c4b392bac6f6fd9327951d5661911433451db653a551f77482d39374c656b07528327f75e871d256429e56730f1312fd057197994c9d169f25b255d76e58f2198473b19421db9e38cf39dbde4d9adcbc4d581990ca76f03bef9e96f4ef9f7e356b9fd9758a19f8df4cf9faba8b799ffd4f5c3a9ac7b71f3fc8d5dcdd4c3bb75c0db77adf8b139adc0f55debd607a90d9ec9d16f4293b3efc295a5d1e88f93e1e891ab8d9ae1493f04ebe9d5aaab6531a297d729d8712f598af5dd7d906d13d12c93533df077c12f6e99254706237553ce1b9b356ed39f173069e14d6eb71337c0bd755572a1335774512755541b297f742967734299b963345947174a5777699a317b2d504d4f6122695b3d44db6f01f0c15739a8615b5d4a5d4341185bc1455001f53bca27f36d32ed61b1ee51df35401bf76158f52f6524199fed581121455ccdf1e35413174b520f2d2d545b631582a58fd19263fdf9cc5fed8fd8990d95eee97dd9887bfdcfbc9df5ddd6839595ece7f9e3ac5d03f3a8f1bf5ddadbd7cda0b3dfa9e4a1d7fd5ac9bb852cb9958d7a59a3c3a879d9c5d4cfddc1e00f89eb9493e58be8d9a5dbfed3db3b78cf8d97da5ffd93dac379f5ca7febd36c97c1759eddaf6358a1019b5af5217b5cfb0bd10097219364213b5dae0f2353766f333144556fb7447f274b002573275e6f0d3144594d3126d3d5256a43596f6473376b34796127e47d59eb406f5dd1741d1d5d424ddf7714595765661b0b05481733295e9d31c55a950f136025e12f22c323118853516be6bfdd7bf657334f72d791539c31730f5433d7e7a2ed8bf5e0abbf83d69d9fe512d1634bbaf5955d38e5d9f10e85f99b4eb7edd5bca1eda7ba81eb91a8f1ddbba07f63e5e0bb15dfa6cf895bf2ad73a1eee90b83dcc7339dc41bad45acb7996b5e97fbfd9a99b389fa9da1ffecd9f3bf8ce5117716fde58da6b92d27b493c53b80675d6b9ce3a325ec6925c764e57d4ff47bf73912d13771305f070bd81789477cc1891b4e57a9157cb31741dea34b5160a5375366476f6762175b27422d6b2b50a5"
+    }
+  },
+  "frames": [
+    {
+      "name": "plain-single",
+      "message": "abc",
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 5000,
+      "frames": [
+        "02000000000003006964616263"
+      ]
+    },
+    {
+      "name": "obfuscated-single",
+      "message": "ABCD",
+      "sourceId": "id",
+      "key": "LogCast",
+      "maxPayload": 5000,
+      "frames": [
+        "0200000000000400696463796040"
+      ]
+    },
+    {
+      "name": "plain-three-segments",
+      "message": "abcdef",
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 2,
+      "frames": [
+        "020001000000020069646162",
+        "020001000100020069646364",
+        "020001000200020069646566"
+      ]
+    },
+    {
+      "name": "obfuscated-three-segments",
+      "message": "abcdef",
+      "sourceId": "id",
+      "key": "LogCast",
+      "maxPayload": 2,
+      "frames": [
+        "020001000000020069647660",
+        "020001000100020069646941",
+        "020001000200020069644140"
+      ]
+    },
+    {
+      "name": "empty-message",
+      "message": "",
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 5000,
+      "frames": [
+        "02000000000000006964"
+      ]
+    },
+    {
+      "name": "non-ascii-source-id",
+      "message": "abc",
+      "sourceId": "设备",
+      "key": null,
+      "maxPayload": 5000,
+      "frames": [
+        "0600000000000300e8aebee5a487616263"
+      ]
+    }
+  ],
+  "structural": [
+    {
+      "name": "segment-boundary",
+      "messageRepeat": {
+        "byte": "78",
+        "count": 5001
+      },
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 5000,
+      "frameCount": 2,
+      "payloadLengths": [
+        5000,
+        1
+      ],
+      "flags": [
+        1,
+        1
+      ],
+      "indexes": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "single-segment-at-limit",
+      "messageRepeat": {
+        "byte": "78",
+        "count": 5000
+      },
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 5000,
+      "frameCount": 1,
+      "payloadLengths": [
+        5000
+      ],
+      "flags": [
+        0
+      ],
+      "indexes": [
+        0
+      ]
+    },
+    {
+      "name": "obfuscated-segment-boundary",
+      "messageRepeat": {
+        "byte": "61",
+        "count": 10
+      },
+      "sourceId": "id",
+      "key": "LogCast",
+      "maxPayload": 4,
+      "frameCount": 3,
+      "payloadLengths": [
+        4,
+        4,
+        2
+      ],
+      "flags": [
+        1,
+        1,
+        1
+      ],
+      "indexes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "too-many-segments",
+      "messageRepeat": {
+        "byte": "78",
+        "count": 65537
+      },
+      "sourceId": "id",
+      "key": null,
+      "maxPayload": 1,
+      "status": 10
+    },
+    {
+      "name": "payload-larger-than-datagram",
+      "sourceId": "device-a",
+      "maxPayload": 65507,
+      "status": 4
+    },
+    {
+      "name": "zero-payload-size",
+      "sourceId": "device-a",
+      "maxPayload": 0,
+      "status": 4
+    },
+    {
+      "name": "source-id-too-wide",
+      "sourceId": "设备",
+      "maxPayload": 65498,
+      "status": 4
+    }
+  ]
+}

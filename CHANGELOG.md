@@ -9,6 +9,13 @@ framework.
 
 ### Added
 
+- **A portable C core** — `core/` now builds a C99 library that validates a configuration
+  the way the Objective-C sender does, applies the flipped indexed-XOR transform in both
+  directions, parses one datagram, and walks the segments of a message without allocating.
+  It is held to byte compatibility through `spec/vectors.json`, a language-neutral vector
+  file that the Objective-C and .NET suites will adopt next, and CI builds and tests the
+  core on macOS, Linux and Windows. Sockets arrive in phase 1 and the receiver in phase 2;
+  see `docs/PORTING-C.md`.
 - **Topology diagrams** — the README and `docs/DESIGN.md` now show one source to
   many receivers and many sources to many receivers, with example host addresses
   and multicast groups, and state what the fan-out costs the sender (nothing).

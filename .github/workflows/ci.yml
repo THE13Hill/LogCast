@@ -77,6 +77,29 @@ jobs:
       # server and a non-sandboxed shell, so it runs locally rather than in CI.
       # See Receiver/macOS/README.md.
 
+  c-core:
+    name: C core (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Configure
+        run: cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build/core --config Release
+
+      - name: Run the conformance vectors
+        run: ctest --test-dir build/core -C Release --output-on-failure
+
   windows-core:
     name: Windows receiver core (.NET 8)
     runs-on: windows-latest

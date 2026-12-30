@@ -234,6 +234,8 @@ The optional `encryptionKey` applies a flipped indexed-XOR transform. **It is ob
 - [`docs/SPEC.md`](docs/SPEC.md) — behavioural contract and acceptance cases
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — adopting it in an existing app
 - [`docs/RELEASING.md`](docs/RELEASING.md) — tagging a release, and the packages CI attaches to it
+- [`core/README.md`](core/README.md) — the portable C core: what it covers today and how to build it
+- [`docs/PORTING-C.md`](docs/PORTING-C.md) — the plan for the C sender and receiver, and the shared vectors that keep every implementation byte-identical
 
 ## Build and test
 
