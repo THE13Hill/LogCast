@@ -190,6 +190,52 @@ final class LogCastTests: XCTestCase {
         XCTAssertFalse(caster.isRunning)
     }
 
+    func testConfigurationDefaultsToAHopLimitOfOne() throws {
+        let configuration = try LCLogCastConfiguration(
+            multicastGroup: "238.2.3.8",
+            port: 2380,
+            sourceIdentifier: "device-a",
+            encryptionKey: nil,
+            interfaceName: nil,
+            maximumPayloadSize: 5_000
+        )
+
+        XCTAssertEqual(configuration.multicastTimeToLive, 1)
+    }
+
+    func testConfigurationCarriesAnExplicitHopLimitThroughACopy() throws {
+        let configuration = try LCLogCastConfiguration(
+            multicastGroup: "238.2.3.8",
+            port: 2380,
+            sourceIdentifier: "device-a",
+            encryptionKey: nil,
+            interfaceName: nil,
+            multicastTimeToLive: 4,
+            maximumPayloadSize: 5_000
+        )
+
+        XCTAssertEqual(configuration.multicastTimeToLive, 4)
+        XCTAssertEqual((configuration.copy() as? LCLogCastConfiguration)?.multicastTimeToLive, 4)
+    }
+
+    func testConfigurationRejectsAHopLimitOutsideOneTo255() {
+        for invalidHopLimit: UInt in [0, 256] {
+            XCTAssertThrowsError(
+                try LCLogCastConfiguration(
+                    multicastGroup: "238.2.3.8",
+                    port: 2380,
+                    sourceIdentifier: "device-a",
+                    encryptionKey: nil,
+                    interfaceName: nil,
+                    multicastTimeToLive: invalidHopLimit,
+                    maximumPayloadSize: 5_000
+                )
+            ) { error in
+                XCTAssertEqual((error as NSError).code, 13)
+            }
+        }
+    }
+
     private static func flippedPayload(_ payload: Data, key: Data) -> Data {
         guard !payload.isEmpty, !key.isEmpty else {
             return payload

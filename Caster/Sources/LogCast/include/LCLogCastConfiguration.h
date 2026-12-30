@@ -3,7 +3,8 @@
 //  LogCast
 //
 //  Purpose: public value type for one outbound session: group, port, caller-owned
-//  source identifier, optional key and interface, and the payload threshold.
+//  source identifier, optional key, interface and hop limit, and the payload
+//  threshold.
 //
 //  Copyright (c) 2024 Rain Tan - see LICENSE for the MIT terms.
 //  SPDX-License-Identifier: MIT
@@ -28,6 +29,7 @@ typedef NS_ERROR_ENUM(LCLogCastErrorDomain, LCLogCastErrorCode) {
     LCLogCastErrorTooManySegments = 10,
     LCLogCastErrorSendFailed = 11,
     LCLogCastErrorSocketConfigurationFailed = 12,
+    LCLogCastErrorInvalidMulticastTimeToLive = 13,
 };
 
 /// Immutable input for one outbound LogCast session.
@@ -41,6 +43,7 @@ typedef NS_ERROR_ENUM(LCLogCastErrorDomain, LCLogCastErrorCode) {
 @property (nonatomic, copy, readonly) NSString *sourceIdentifier;
 @property (nonatomic, copy, nullable, readonly) NSString *encryptionKey;
 @property (nonatomic, copy, nullable, readonly) NSString *interfaceName;
+@property (nonatomic, assign, readonly) NSUInteger multicastTimeToLive;
 @property (nonatomic, assign, readonly) NSUInteger maximumPayloadSize;
 
 - (instancetype)init NS_UNAVAILABLE;
@@ -63,6 +66,21 @@ typedef NS_ERROR_ENUM(LCLogCastErrorDomain, LCLogCastErrorCode) {
                                sourceIdentifier:(NSString *)sourceIdentifier
                                  encryptionKey:(nullable NSString *)encryptionKey
                                  interfaceName:(nullable NSString *)interfaceName
+                           maximumPayloadSize:(NSUInteger)maximumPayloadSize
+                                          error:(NSError * _Nullable * _Nullable)error;
+
+/// Creates a configuration that also sets the multicast hop limit.
+///
+/// `multicastTimeToLive` must be in 1...255. One keeps every datagram on the
+/// local link, which is the default and the only value that needs no support
+/// from the network. A larger value lets routers forward the group up to that
+/// many hops, and has an effect only where those routers actually route it.
+- (nullable instancetype)initWithMulticastGroup:(NSString *)multicastGroup
+                                           port:(NSUInteger)port
+                               sourceIdentifier:(NSString *)sourceIdentifier
+                                 encryptionKey:(nullable NSString *)encryptionKey
+                                 interfaceName:(nullable NSString *)interfaceName
+                            multicastTimeToLive:(NSUInteger)multicastTimeToLive
                            maximumPayloadSize:(NSUInteger)maximumPayloadSize
                                           error:(NSError * _Nullable * _Nullable)error NS_DESIGNATED_INITIALIZER;
 

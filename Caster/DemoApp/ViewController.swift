@@ -2,9 +2,9 @@
 //  ViewController.swift
 //  DemoApp
 //
-//  Purpose: the demo screen: collects group, port, key, interface and payload limit,
-//  sends a typed message through LCLogCaster, and surfaces the error a real app has to
-//  handle.
+//  Purpose: the demo screen: collects group, port, key, interface, hop limit and payload
+//  limit, sends a typed message through LCLogCaster, and surfaces the error a real app has
+//  to handle.
 //
 //  Copyright (c) 2024 Rain Tan - see LICENSE for the MIT terms.
 //  SPDX-License-Identifier: MIT
@@ -29,6 +29,7 @@ final class ViewController: UIViewController {
         let group: String
         let port: UInt
         let source: String
+        let timeToLive: UInt
     }
 
     private struct PendingSend {
@@ -61,6 +62,7 @@ final class ViewController: UIViewController {
     private let groupField = UITextField()
     private let portField = UITextField()
     private let sourceField = UITextField()
+    private let timeToLiveField = UITextField()
     private let messageTextView = UITextView()
     private let messagePlaceholderLabel = UILabel()
     private let sendButton = UIButton(type: .system)
@@ -169,6 +171,10 @@ final class ViewController: UIViewController {
         sourceField.returnKeyType = .next
         sourceField.accessibilityLabel = "Source name"
 
+        configureTextField(timeToLiveField, placeholder: "1", value: "1")
+        timeToLiveField.keyboardType = .numberPad
+        timeToLiveField.accessibilityLabel = "Time to live"
+
         groupField.returnKeyType = .next
         groupField.delegate = self
         sourceField.delegate = self
@@ -184,10 +190,29 @@ final class ViewController: UIViewController {
         addressRow.alignment = .fill
         addressRow.spacing = 12
 
+        let timeToLiveContainer = makeField(label: "Time to live", field: timeToLiveField)
+        timeToLiveContainer.widthAnchor.constraint(equalToConstant: 120).isActive = true
+
+        let timeToLiveHint = UILabel()
+        timeToLiveHint.text = """
+        One keeps every datagram on this link. Raise it only when the sender and \
+        the receivers sit on different subnets whose routers forward the group.
+        """
+        timeToLiveHint.font = .preferredFont(forTextStyle: .caption1)
+        timeToLiveHint.adjustsFontForContentSizeCategory = true
+        timeToLiveHint.textColor = .secondaryLabel
+        timeToLiveHint.numberOfLines = 0
+
+        let timeToLiveRow = UIStackView(arrangedSubviews: [timeToLiveContainer, timeToLiveHint])
+        timeToLiveRow.axis = .horizontal
+        timeToLiveRow.alignment = .top
+        timeToLiveRow.spacing = 12
+
         let fields = makeStack([
             makeSectionTitle("Destination"),
             addressRow,
-            makeField(label: "Source name", field: sourceField)
+            makeField(label: "Source name", field: sourceField),
+            timeToLiveRow
         ], spacing: 14)
 
         return makePanel(containing: fields)
@@ -465,6 +490,7 @@ final class ViewController: UIViewController {
         let group = groupField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let portText = portField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let source = sourceField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let timeToLiveText = timeToLiveField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
         guard let port = UInt(portText), (1...65_535).contains(port) else {
             throw InputError("Port must be a number from 1 to 65535.")
@@ -472,8 +498,11 @@ final class ViewController: UIViewController {
         guard !source.isEmpty else {
             throw InputError("Source name is required.")
         }
+        guard let timeToLive = UInt(timeToLiveText), (1...255).contains(timeToLive) else {
+            throw InputError("Time to live must be a number from 1 to 255.")
+        }
 
-        return Endpoint(group: group, port: port, source: source)
+        return Endpoint(group: group, port: port, source: source, timeToLive: timeToLive)
     }
 
     private func sender(for endpoint: Endpoint) throws -> LCLogCaster {
@@ -507,6 +536,7 @@ final class ViewController: UIViewController {
             sourceIdentifier: endpoint.source,
             encryptionKey: Constants.defaultEncryptionKey,
             interfaceName: interfaceName,
+            multicastTimeToLive: endpoint.timeToLive,
             maximumPayloadSize: Constants.maximumPayloadSize
         )
         let sender = try LCLogCaster(configuration: configuration)

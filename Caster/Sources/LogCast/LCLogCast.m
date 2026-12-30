@@ -27,6 +27,7 @@ NSErrorDomain const LCLogCastErrorDomain = @"com.raintan.logcast";
 static const NSUInteger LCLogCastHeaderLength = 8;
 static const NSUInteger LCLogCastMaximumDatagramLength = 65507;
 static const NSUInteger LCLogCastDefaultMaximumPayloadSize = 5000;
+static const NSUInteger LCLogCastDefaultMulticastTimeToLive = 1;
 static const int LCLogCastInvalidSocket = -1;
 
 static NSError *LCLogCastMakeError(LCLogCastErrorCode code, NSString *description) {
@@ -140,6 +141,7 @@ static NSData *LCLogCastEncryptFlippedPayload(NSData *payload, NSData *keyData) 
 @property (nonatomic, copy, readwrite) NSString *sourceIdentifier;
 @property (nonatomic, copy, nullable, readwrite) NSString *encryptionKey;
 @property (nonatomic, copy, nullable, readwrite) NSString *interfaceName;
+@property (nonatomic, assign, readwrite) NSUInteger multicastTimeToLive;
 @property (nonatomic, assign, readwrite) NSUInteger maximumPayloadSize;
 @end
 
@@ -165,11 +167,33 @@ static NSData *LCLogCastEncryptFlippedPayload(NSData *payload, NSData *keyData) 
                                  interfaceName:(NSString *)interfaceName
                            maximumPayloadSize:(NSUInteger)maximumPayloadSize
                                           error:(NSError * _Nullable * _Nullable)error {
+    return [self initWithMulticastGroup:multicastGroup
+                                   port:port
+                       sourceIdentifier:sourceIdentifier
+                         encryptionKey:encryptionKey
+                         interfaceName:interfaceName
+                    multicastTimeToLive:LCLogCastDefaultMulticastTimeToLive
+                   maximumPayloadSize:maximumPayloadSize
+                                  error:error];
+}
+
+- (nullable instancetype)initWithMulticastGroup:(NSString *)multicastGroup
+                                           port:(NSUInteger)port
+                               sourceIdentifier:(NSString *)sourceIdentifier
+                                 encryptionKey:(NSString *)encryptionKey
+                                 interfaceName:(NSString *)interfaceName
+                            multicastTimeToLive:(NSUInteger)multicastTimeToLive
+                           maximumPayloadSize:(NSUInteger)maximumPayloadSize
+                                          error:(NSError * _Nullable * _Nullable)error {
     if (!LCLogCastValidateGroup(multicastGroup, error)) {
         return nil;
     }
     if (port == 0 || port > UINT16_MAX) {
         LCLogCastAssignError(error, LCLogCastErrorInvalidPort, @"The port must be in 1...65535.");
+        return nil;
+    }
+    if (multicastTimeToLive == 0 || multicastTimeToLive > UINT8_MAX) {
+        LCLogCastAssignError(error, LCLogCastErrorInvalidMulticastTimeToLive, @"The multicast time to live must be in 1...255.");
         return nil;
     }
 
@@ -192,6 +216,7 @@ static NSData *LCLogCastEncryptFlippedPayload(NSData *payload, NSData *keyData) 
         _sourceIdentifier = [sourceIdentifier copy];
         _encryptionKey = encryptionKey.length == 0 ? nil : [encryptionKey copy];
         _interfaceName = interfaceName.length == 0 ? nil : [interfaceName copy];
+        _multicastTimeToLive = multicastTimeToLive;
         _maximumPayloadSize = maximumPayloadSize;
     }
     return self;
@@ -208,6 +233,7 @@ static NSData *LCLogCastEncryptFlippedPayload(NSData *payload, NSData *keyData) 
                                                                              sourceIdentifier:self.sourceIdentifier
                                                                                encryptionKey:self.encryptionKey
                                                                                interfaceName:self.interfaceName
+                                                                          multicastTimeToLive:self.multicastTimeToLive
                                                                          maximumPayloadSize:self.maximumPayloadSize
                                                                                         error:&error];
     NSAssert(copy != nil && error == nil, @"An already validated configuration must be copyable.");
@@ -331,7 +357,7 @@ static NSData *LCLogCastEncryptFlippedPayload(NSData *payload, NSData *keyData) 
             return NO;
         }
 
-        uint8_t timeToLive = 1;
+        uint8_t timeToLive = (uint8_t)self.configuration.multicastTimeToLive;
         if (setsockopt(socketDescriptor, IPPROTO_IP, IP_MULTICAST_TTL, &timeToLive, sizeof(timeToLive)) < 0) {
             close(socketDescriptor);
             LCLogCastAssignError(error, LCLogCastErrorInterfaceConfigurationFailed, @"Unable to configure the multicast TTL.");
