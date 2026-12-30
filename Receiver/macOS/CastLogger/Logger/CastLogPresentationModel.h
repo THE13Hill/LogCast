@@ -68,6 +68,8 @@ __attribute__((visibility("default")))
 @property (nonatomic, readonly) BOOL hasCurrentFindRange;
 @property (nonatomic, readonly) NSUInteger findResultCount;
 @property (nonatomic, readonly) NSUInteger processedEntryCount;
+/// O(1) count of canonical entries the active projection has not shown yet.
+@property (nonatomic, readonly) NSUInteger pendingEntryCount;
 @property (nonatomic, readonly) NSUInteger queryRebuildCount;
 /// O(1) diagnostics metadata; never copies retained producer content.
 @property (nonatomic, readonly) NSUInteger entryCount;

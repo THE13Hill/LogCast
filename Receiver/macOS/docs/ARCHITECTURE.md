@@ -15,6 +15,7 @@ flowchart TB
     Side --> Logger["CastLoggerVC"]
     Side --> Settings["SettingPan"]
     Logger --> Model["CastLogPresentationModel"]
+    Logger --> Clip["CastLogPinnedClipView<br/>holds the tail"]
     Logger --> Store["CastLoggerSettingsStore"]
     Settings --> Store
     Store --> Defaults[("NSUserDefaults<br/>versioned snapshot")]
@@ -94,6 +95,29 @@ Find highlights live in temporary layout-manager attributes, so search and
 filter never mutate the canonical text or the buffer that Export captures.
 Pausing display stops UI updates while reception and buffering continue.
 
+One updater tick carries whatever arrived since the last one, which can be three
+lines or three thousand. Revealing a batch in a single step is what makes tail
+following feel like a jump, so the page paces it instead:
+
+- `CastLogPresentationModel.pendingEntryCount` answers in O(1) whether a tick has
+  anything to do, and a tick with nothing pending does not touch layout at all.
+- A batch up to one visible screen is committed in one step; up to five screens it
+  is committed in two to four steps about 40 ms apart, split on line boundaries, so
+  the text visibly slides instead of teleporting. Beyond five screens the batch is a
+  jump rather than a scroll: it lands in one step and the status field reports
+  `+N lines` for three seconds.
+- `CastLogPinnedClipView` replaces the scroll view's clip view. While `Now` is on it
+  holds the visible rectangle at the tail, and after each committed step it pins the
+  tail without animating or forcing the whole document back through layout. It only
+  does that while the reader was already at the tail, so scrolling back through the
+  buffer is never undone by incoming text, and reaching the bottom again resumes
+  following without touching the `Now` control.
+- `allowsNonContiguousLayout` keeps an append from re-laying out the whole document,
+  and a small bottom inset keeps the newest line off the window edge.
+
+A sliced batch is flushed synchronously before Pause, Back, or a replacement
+update (Find, Filter, Clear, Export), so the text view never lags the model.
+
 ## Storage
 
 - Settings: `NSUserDefaults`, one versioned snapshot written by
@@ -115,5 +139,6 @@ Pausing display stops UI updates while reception and buffering continue.
 | Interface selection policy | `CastRevNetworkEnvironmentService` |
 | Socket lifecycle, recovery | `CastRevSocketAdapter`, `CastRevController`, the watchdog |
 | Find/Filter/Pause/Export behaviour | `CastLogPresentationModel`, `CastLoggerVC` |
+| Tail following, append pacing | `CastLoggerVC`, `CastLogPinnedClipView` |
 | Settings schema | `CastLoggerSettingsStore` (+ its versioned migration path) |
 | Source list rows and activity meter | `CastLogSourceActivityRegistry`, `EntryListVC` |

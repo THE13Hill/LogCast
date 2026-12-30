@@ -44,7 +44,8 @@ itself to confirm the local multicast path.
   now, not a backlog to page through.
 - Reassemble fragmented messages with the protocol's "next frame starts a new
   message" rule, so a truncated message is shown as the fragments that arrived.
-- Pause the display without pausing reception; follow the tail, or scroll back.
+- Pause the display without pausing reception; follow the tail, or scroll back
+  without incoming text pulling the page forward again.
 - Find (literal, case-insensitive, repeatable) and Filter (whole matching
   entries) without destroying the buffered text.
 - Export the buffer as UTF-8 with LF line endings, then clear only what was

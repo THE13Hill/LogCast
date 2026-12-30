@@ -11,11 +11,25 @@
 
 #import "CastLoggerVC.h"
 
+#import <math.h>
+
 #import "AppDelegate.h"
+#import "CastLogPinnedClipView.h"
 #import "CastLogPresentationModel.h"
 #import "CastLoggerSettingsStore.h"
 #import "EntryListVC.h"
 #import "CastLoggerDiagnosticService.h"
+
+/// Batches larger than this many visible screens are treated as a jump, not a scroll.
+static const NSUInteger CastLogAppendMaxSmoothScreens = 5;
+/// Upper bound on how many steps one batch is revealed in.
+static const NSUInteger CastLogAppendMaxSlices = 4;
+/// Delay between the steps of one batch.
+static const NSTimeInterval CastLogAppendSliceInterval = 0.04;
+/// How long the jump notice stays in the status field.
+static const NSTimeInterval CastLogJumpNoticeDuration = 3.0;
+/// Below this height the page has not been laid out yet, so bursts are revealed in one step.
+static const CGFloat CastLogAppendMinimumLayoutHeight = 40.0;
 
 @interface CastLoggerVC () <NSTextFieldDelegate> {
     IBOutlet NSTextView *_logTextView;
@@ -37,10 +51,19 @@
 
     NSString *_castID;
     CastLogPresentationModel *_presentationModel;
+    CastLogPinnedClipView *_pinnedClipView;
     NSTimer *_loggerUpdater;
     BOOL _logNow;
     BOOL _isBackNavigationInProgress;
     BOOL _shouldResumeLogViewUpdaterAfterCancelledBack;
+
+    NSAttributedString *_slicedAppendText;
+    NSArray<NSValue *> *_slicedAppendRanges;
+    NSUInteger _slicedAppendNextIndex;
+    NSUInteger _slicedAppendToken;
+
+    NSString *_transientStatus;
+    NSUInteger _transientStatusToken;
 
     NSDictionary<NSString *, NSColor *> *_richTextConfig;
     NSArray<NSDictionary<NSString *, NSColor *> *> *_richLineConfig;
@@ -135,6 +158,12 @@
     _startBtn.accessibilityIdentifier = @"startDisplayButton";
     _stopBtn.accessibilityIdentifier = @"stopDisplayButton";
 
+    // A growing document re-lays out only what the viewport needs, and the newest line keeps
+    // a little air under it, so following the tail reads as movement rather than a slam.
+    _logTextView.layoutManager.allowsNonContiguousLayout = YES;
+    _logTextView.textContainerInset = NSMakeSize(0.0, 6.0);
+    [self _installTailClipView];
+
     [self _updateQueryControls];
 }
 
@@ -150,6 +179,7 @@
         return;
     }
 
+    [self _flushSlicedAppend];
     _isBackNavigationInProgress = YES;
     [self _recordUserAction:@"back" result:@"requested" error:nil fields:nil];
     _shouldResumeLogViewUpdaterAfterCancelledBack = _loggerUpdater != nil;
@@ -201,13 +231,15 @@
 - (IBAction)_now:(id)sender {
     _logNow = !_logNow;
     _nowBtn.state = _logNow ? NSControlStateValueOn : NSControlStateValueOff;
+    [self _synchronizeTailFollow];
     if (_logNow) {
-        [_logTextView scrollToEndOfDocument:nil];
+        [self _revealTail];
     }
     [self _recordUserAction:@"display_now" result:_logNow ? @"enabled" : @"disabled" error:nil fields:nil];
 }
 
 - (IBAction)_stop:(id)sender {
+    [self _flushSlicedAppend];
     _startBtn.enabled = YES;
     _nowBtn.enabled = NO;
     _stopBtn.enabled = NO;
@@ -384,20 +416,41 @@ doCommandBySelector:(SEL)commandSelector {
         return;
     }
 
+    // A replacement carries every buffered entry already, so a half-revealed batch is dropped;
+    // an append has to keep whatever the previous batch had not shown yet.
+    if (update.kind == CastLogPresentationUpdateKindReplace) {
+        [self _discardSlicedAppend];
+    } else {
+        [self _flushSlicedAppend];
+    }
+
+    BOOL followsTail = [self _shouldFollowTail];
+    [self _synchronizeTailFollow];
+
     NSScrollView *scrollView = _logTextView.enclosingScrollView;
     NSClipView *clipView = scrollView.contentView;
     NSPoint previousOrigin = clipView.bounds.origin;
     BOOL didChangeText = NO;
+    NSUInteger appendedLineCount = 0;
+    BOOL appendedByJump = NO;
     if (update.kind == CastLogPresentationUpdateKindReplace) {
         [_logTextView.textStorage setAttributedString:update.attributedText];
         didChangeText = YES;
     } else if (update.kind == CastLogPresentationUpdateKindAppend && update.attributedText.length > 0) {
-        [_logTextView.textStorage appendAttributedString:update.attributedText];
+        appendedLineCount = [self _lineCountInString:update.attributedText.string];
+        BOOL canSlice = followsTail && update.highlightRanges.count == 0 && !update.shouldReveal;
+        NSUInteger sliceCount = canSlice ? [self _appendPlanForLineCount:appendedLineCount] : 1;
+        if (sliceCount > 1) {
+            [self _beginSlicedAppendOfText:update.attributedText sliceCount:sliceCount];
+        } else {
+            [_logTextView.textStorage appendAttributedString:update.attributedText];
+        }
+        appendedByJump = sliceCount == 0;
         didChangeText = YES;
     }
 
     [self _applyFindHighlights:update];
-    _queryStatusText.stringValue = update.status ?: @"";
+    _queryStatusText.stringValue = update.status.length > 0 ? update.status : (_transientStatus ?: @"");
     [self _updateQueryControls];
     [self _updateNowControlForPresentationMode];
 
@@ -413,10 +466,16 @@ doCommandBySelector:(SEL)commandSelector {
         return;
     }
 
-    BOOL canFollowTail = didChangeText && _logNow &&
-        _presentationModel.mode != CastLogPresentationModeFind;
+    BOOL canFollowTail = didChangeText && followsTail;
     if (canFollowTail) {
-        [_logTextView scrollToEndOfDocument:nil];
+        if (update.kind == CastLogPresentationUpdateKindReplace) {
+            [self _revealTail];
+        } else {
+            [self _revealTailIfFollowing];
+        }
+        if (appendedByJump) {
+            [self _showJumpNoticeForLineCount:appendedLineCount];
+        }
     } else if (didChangeText) {
         [clipView scrollToPoint:previousOrigin];
         [scrollView reflectScrolledClipView:clipView];
@@ -463,7 +522,8 @@ doCommandBySelector:(SEL)commandSelector {
     _nextMatchBtn.enabled = canNavigate;
     _resetQueryBtn.enabled = _presentationModel.mode != CastLogPresentationModeFull ||
         _findTextfld.stringValue.length > 0;
-    _queryStatusText.hidden = _presentationModel.mode != CastLogPresentationModeFind;
+    _queryStatusText.hidden = _presentationModel.mode != CastLogPresentationModeFind &&
+        _transientStatus.length == 0;
 }
 
 - (void)_synchronizeQueryFieldFromModel {
@@ -473,6 +533,7 @@ doCommandBySelector:(SEL)commandSelector {
 - (void)_setNowEnabled:(BOOL)enabled {
     _logNow = enabled;
     _nowBtn.state = enabled ? NSControlStateValueOn : NSControlStateValueOff;
+    [self _synchronizeTailFollow];
     [self _updateNowControlForPresentationMode];
 }
 
@@ -481,9 +542,11 @@ doCommandBySelector:(SEL)commandSelector {
         _logNow = NO;
         _nowBtn.state = NSControlStateValueOff;
         _nowBtn.enabled = NO;
+        [self _synchronizeTailFollow];
         return;
     }
     _nowBtn.enabled = _loggerUpdater != nil;
+    [self _synchronizeTailFollow];
 }
 
 - (void)_focusFindField {
@@ -511,7 +574,248 @@ doCommandBySelector:(SEL)commandSelector {
 }
 
 - (void)_logViewUpdate {
+    if (_presentationModel.pendingEntryCount == 0) {
+        return;
+    }
     [self _applyPresentationUpdate:[_presentationModel reconcilePendingEntries]];
+}
+
+#pragma mark - Tail following and append pacing
+
+- (BOOL)_shouldFollowTail {
+    return _logNow && _presentationModel.mode != CastLogPresentationModeFind;
+}
+
+- (void)_synchronizeTailFollow {
+    _pinnedClipView.pinsToBottom = [self _shouldFollowTail];
+}
+
+- (void)_installTailClipView {
+    NSScrollView *scrollView = _logTextView.enclosingScrollView;
+    NSView *documentView = scrollView.documentView;
+    if (scrollView == nil || documentView == nil) {
+        return;
+    }
+    if ([scrollView.contentView isKindOfClass:[CastLogPinnedClipView class]]) {
+        _pinnedClipView = (CastLogPinnedClipView *)scrollView.contentView;
+        return;
+    }
+
+    NSClipView *currentClipView = scrollView.contentView;
+    CastLogPinnedClipView *pinnedClipView =
+        [[CastLogPinnedClipView alloc] initWithFrame:currentClipView.frame];
+    pinnedClipView.autoresizingMask = currentClipView.autoresizingMask;
+    pinnedClipView.drawsBackground = currentClipView.drawsBackground;
+    pinnedClipView.copiesOnScroll = currentClipView.copiesOnScroll;
+    pinnedClipView.documentView = documentView;
+    scrollView.contentView = pinnedClipView;
+    _pinnedClipView = pinnedClipView;
+}
+
+- (void)_revealTail {
+    [_logTextView.layoutManager ensureLayoutForTextContainer:_logTextView.textContainer];
+    [_pinnedClipView pinToTail];
+}
+
+- (void)_revealTailIfFollowing {
+    if (!_pinnedClipView.isFollowingTail) {
+        return;
+    }
+    [self _revealTail];
+}
+
+- (NSUInteger)_visibleLineCapacity {
+    CGFloat lineHeight = [_logTextView.layoutManager defaultLineHeightForFont:_logTextView.font];
+    if (!(lineHeight > 0.0)) {
+        lineHeight = 16.0;
+    }
+    CGFloat visibleHeight = NSHeight(_logTextView.enclosingScrollView.contentView.bounds);
+    return MAX((NSUInteger)floor(visibleHeight / lineHeight), (NSUInteger)1);
+}
+
+/// 0 reveals the batch in one jump, 1 in one step, and 2 or more in that many steps.
+- (NSUInteger)_appendPlanForLineCount:(NSUInteger)lineCount {
+    if (lineCount == 0) {
+        return 1;
+    }
+    if (_logTextView.window == nil ||
+        NSHeight(_logTextView.enclosingScrollView.contentView.bounds) < CastLogAppendMinimumLayoutHeight) {
+        // Nothing is on screen yet, so there is no motion to smooth.
+        return 1;
+    }
+
+    NSUInteger capacity = [self _visibleLineCapacity];
+    if (lineCount <= capacity) {
+        return 1;
+    }
+    if (lineCount > capacity * CastLogAppendMaxSmoothScreens) {
+        return 0;
+    }
+    NSUInteger slices = (lineCount + capacity - 1) / capacity;
+    return MIN(MAX(slices, (NSUInteger)2), CastLogAppendMaxSlices);
+}
+
+- (NSUInteger)_lineCountInString:(NSString *)string {
+    NSUInteger length = string.length;
+    if (length == 0) {
+        return 0;
+    }
+
+    NSUInteger lines = 0;
+    unichar buffer[512];
+    for (NSUInteger location = 0; location < length; location += 512) {
+        NSUInteger chunkLength = MIN(length - location, (NSUInteger)512);
+        [string getCharacters:buffer range:NSMakeRange(location, chunkLength)];
+        for (NSUInteger index = 0; index < chunkLength; index += 1) {
+            if (buffer[index] == '\n') {
+                lines += 1;
+            }
+        }
+    }
+    if ([string characterAtIndex:length - 1] != '\n') {
+        lines += 1;
+    }
+    return MAX(lines, (NSUInteger)1);
+}
+
+- (void)_beginSlicedAppendOfText:(NSAttributedString *)text sliceCount:(NSUInteger)sliceCount {
+    NSArray<NSValue *> *ranges = [self _sliceRangesForText:text sliceCount:sliceCount];
+    if (ranges.count < 2) {
+        [_logTextView.textStorage appendAttributedString:text];
+        return;
+    }
+
+    _slicedAppendText = [text copy];
+    _slicedAppendRanges = ranges;
+    _slicedAppendNextIndex = 1;
+    NSUInteger token = _slicedAppendToken + 1;
+    _slicedAppendToken = token;
+
+    NSRange firstRange = ranges.firstObject.rangeValue;
+    [_logTextView.textStorage appendAttributedString:[_slicedAppendText attributedSubstringFromRange:firstRange]];
+    [self _revealTailIfFollowing];
+
+    __weak typeof(self) weakSelf = self;
+    for (NSUInteger index = 1; index < ranges.count; index += 1) {
+        NSTimeInterval delay = CastLogAppendSliceInterval * (NSTimeInterval)index;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)),
+                       dispatch_get_main_queue(), ^{
+            [weakSelf _appendSlicedPartAtIndex:index token:token];
+        });
+    }
+}
+
+- (void)_appendSlicedPartAtIndex:(NSUInteger)index token:(NSUInteger)token {
+    if (_slicedAppendText == nil || token != _slicedAppendToken || index >= _slicedAppendRanges.count) {
+        return;
+    }
+
+    NSRange range = _slicedAppendRanges[index].rangeValue;
+    [_logTextView.textStorage appendAttributedString:[_slicedAppendText attributedSubstringFromRange:range]];
+    _slicedAppendNextIndex = index + 1;
+    [self _revealTailIfFollowing];
+
+    if (_slicedAppendNextIndex >= _slicedAppendRanges.count) {
+        [self _clearSlicedAppendState];
+    }
+}
+
+- (void)_flushSlicedAppend {
+    if (_slicedAppendText == nil) {
+        return;
+    }
+
+    for (NSUInteger index = _slicedAppendNextIndex; index < _slicedAppendRanges.count; index += 1) {
+        NSRange range = _slicedAppendRanges[index].rangeValue;
+        [_logTextView.textStorage appendAttributedString:[_slicedAppendText attributedSubstringFromRange:range]];
+    }
+    _slicedAppendNextIndex = _slicedAppendRanges.count;
+    [self _revealTailIfFollowing];
+    [self _clearSlicedAppendState];
+}
+
+- (void)_discardSlicedAppend {
+    if (_slicedAppendText == nil) {
+        return;
+    }
+    [self _clearSlicedAppendState];
+}
+
+- (void)_clearSlicedAppendState {
+    _slicedAppendText = nil;
+    _slicedAppendRanges = nil;
+    _slicedAppendNextIndex = 0;
+    _slicedAppendToken += 1;
+}
+
+- (NSArray<NSValue *> *)_sliceRangesForText:(NSAttributedString *)text sliceCount:(NSUInteger)sliceCount {
+    NSString *string = text.string;
+    NSUInteger length = string.length;
+    if (length == 0 || sliceCount < 2) {
+        return @[];
+    }
+
+    NSMutableArray<NSValue *> *ranges = [NSMutableArray array];
+    NSUInteger location = 0;
+    for (NSUInteger index = 1; index < sliceCount; index += 1) {
+        NSUInteger target = (NSUInteger)(((long double)length * (long double)index) / (long double)sliceCount);
+        NSUInteger boundary = [self _newlineBoundaryNearIndex:target inString:string];
+        if (boundary <= location || boundary >= length) {
+            continue;
+        }
+        [ranges addObject:[NSValue valueWithRange:NSMakeRange(location, boundary - location)]];
+        location = boundary;
+    }
+    if (location < length) {
+        [ranges addObject:[NSValue valueWithRange:NSMakeRange(location, length - location)]];
+    }
+    return ranges;
+}
+
+- (NSUInteger)_newlineBoundaryNearIndex:(NSUInteger)index inString:(NSString *)string {
+    NSUInteger length = string.length;
+    if (index == 0) {
+        return 0;
+    }
+    if (index >= length) {
+        return length;
+    }
+
+    NSUInteger limit = MIN(length, index + 4096);
+    for (NSUInteger scan = index; scan < limit; scan += 1) {
+        if ([string characterAtIndex:scan] == '\n') {
+            return scan + 1;
+        }
+    }
+    for (NSUInteger scan = index; scan > 0; scan -= 1) {
+        if ([string characterAtIndex:scan - 1] == '\n') {
+            return scan;
+        }
+    }
+    return length;
+}
+
+- (void)_showJumpNoticeForLineCount:(NSUInteger)lineCount {
+    if (lineCount == 0) {
+        return;
+    }
+    _transientStatus = [NSString stringWithFormat:@"+%lu lines", (unsigned long)lineCount];
+    _queryStatusText.stringValue = _transientStatus;
+    [self _updateQueryControls];
+
+    NSUInteger token = _transientStatusToken + 1;
+    _transientStatusToken = token;
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(CastLogJumpNoticeDuration * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+        CastLoggerVC *strongSelf = weakSelf;
+        if (strongSelf == nil || strongSelf->_transientStatusToken != token) {
+            return;
+        }
+        strongSelf->_transientStatus = nil;
+        strongSelf->_queryStatusText.stringValue = strongSelf->_presentationModel.status ?: @"";
+        [strongSelf _updateQueryControls];
+    });
 }
 
 #pragma mark - Receiver callbacks

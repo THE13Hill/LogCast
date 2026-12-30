@@ -133,6 +133,12 @@ static NSAttributedString *CastLogEmptyAttributedString(void) {
     return self.mutableEntries.count;
 }
 
+- (NSUInteger)pendingEntryCount {
+    NSCAssert(self.processedEntryCount <= self.mutableEntries.count,
+              @"Processed entry count exceeds canonical entries");
+    return self.mutableEntries.count - self.processedEntryCount;
+}
+
 - (NSUInteger)renderedCharacterCount {
     return self.mutableRenderedText.length;
 }

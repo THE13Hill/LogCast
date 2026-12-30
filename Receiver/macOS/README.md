@@ -57,6 +57,12 @@ runs at a time: `CastApplicationInstanceLock` takes an advisory `flock` before
   steps through literal case-insensitive matches; **Filter** narrows to whole
   matching entries. Edits to the query do not take effect until submitted, and
   Back leaves the page without discarding the buffer.
+- **Following the tail** — while **Now** is on, a batch is revealed in steps
+  instead of one jump: up to a screenful lands at once, up to five screens slides
+  in two to four steps about 40 ms apart, and anything larger is treated as a jump
+  and reported as `+N lines` in the status field for three seconds. Scrolling back
+  while **Now** is on is left alone — incoming text never pulls the page away from
+  where you are reading, and reaching the bottom again resumes following.
 - **Export** — writes the buffered entries as UTF-8 with LF separators, then
   clears only the snapshot that was captured. The folder defaults to
   `~/Downloads` and can be changed with a security-scoped bookmark.

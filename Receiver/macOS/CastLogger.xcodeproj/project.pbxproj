@@ -29,6 +29,8 @@
 		C2000000000000000000000A /* CastRevSocketAdapterTestSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000C /* CastRevSocketAdapterTestSupport.m */; };
 		C2000000000000000000000B /* CastRevSocketAdapterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000D /* CastRevSocketAdapterTests.m */; };
 		C2000000000000000000000C /* CastRevControllerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C1000000000000000000000F /* CastRevControllerTests.m */; };
+		C2000000000000000000000D /* CastLogPinnedClipView.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000011 /* CastLogPinnedClipView.m */; };
+		C2000000000000000000000E /* CastLogPinnedClipViewTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000012 /* CastLogPinnedClipViewTests.m */; };
 		C40000000000000000000001 /* CastApplicationInstanceLock.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000004 /* CastApplicationInstanceLock.m */; };
 		C40000000000000000000002 /* CastApplicationInstanceLockTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000005 /* CastApplicationInstanceLockTests.m */; };
 		C40000000000000000000006 /* CastLoggerVCIntegrationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C40000000000000000000007 /* CastLoggerVCIntegrationTests.m */; };
@@ -148,6 +150,9 @@
 		955398492B74840D00569D8F /* CastLoggerVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLoggerVC.h; sourceTree = "<group>"; };
 		9553984A2B74840D00569D8F /* CastLoggerVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLoggerVC.m; sourceTree = "<group>"; };
 		9553984B2B74840D00569D8F /* CastLoggerVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CastLoggerVC.xib; sourceTree = "<group>"; };
+		C10000000000000000000010 /* CastLogPinnedClipView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CastLogPinnedClipView.h; sourceTree = "<group>"; };
+		C10000000000000000000011 /* CastLogPinnedClipView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogPinnedClipView.m; sourceTree = "<group>"; };
+		C10000000000000000000012 /* CastLogPinnedClipViewTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CastLogPinnedClipViewTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -212,6 +217,8 @@
 				C10000000000000000000004 /* CastLogExportSnapshot.m */,
 				C10000000000000000000005 /* CastLogPresentationModel.h */,
 				C10000000000000000000006 /* CastLogPresentationModel.m */,
+				C10000000000000000000010 /* CastLogPinnedClipView.h */,
+				C10000000000000000000011 /* CastLogPinnedClipView.m */,
 				955398492B74840D00569D8F /* CastLoggerVC.h */,
 				9553984A2B74840D00569D8F /* CastLoggerVC.m */,
 				9553984B2B74840D00569D8F /* CastLoggerVC.xib */,
@@ -329,6 +336,7 @@
 				C1000000000000000000000D /* CastRevSocketAdapterTests.m */,
 				C10000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m */,
 				C10000000000000000000008 /* CastLogPresentationModelTests.m */,
+				C10000000000000000000012 /* CastLogPinnedClipViewTests.m */,
 				954D386C2B7375340064C59D /* CastLoggerTests.m */,
 			);
 			path = CastLoggerTests;
@@ -485,6 +493,7 @@
 				C20000000000000000000002 /* CastLogEntry.m in Sources */,
 				C20000000000000000000004 /* CastLogExportSnapshot.m in Sources */,
 				C20000000000000000000006 /* CastLogPresentationModel.m in Sources */,
+				C2000000000000000000000D /* CastLogPinnedClipView.m in Sources */,
 				954D38622B7375340064C59D /* main.m in Sources */,
 				954D385B2B7375320064C59D /* AppDelegate.m in Sources */,
 				950CDC3D2B96EB3200E73359 /* Utilities.mm in Sources */,
@@ -517,6 +526,7 @@
 				C2000000000000000000000B /* CastRevSocketAdapterTests.m in Sources */,
 				C20000000000000000000007 /* CastLogEntryAndExportSnapshotTests.m in Sources */,
 				C20000000000000000000008 /* CastLogPresentationModelTests.m in Sources */,
+				C2000000000000000000000E /* CastLogPinnedClipViewTests.m in Sources */,
 				954D386D2B7375340064C59D /* CastLoggerTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

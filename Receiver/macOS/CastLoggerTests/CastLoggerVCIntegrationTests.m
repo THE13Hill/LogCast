@@ -1511,4 +1511,119 @@ static CastRevController *CLGSharedReceiverOverride(id receiverClass, SEL select
     [self finishLogger:logger];
 }
 
+#pragma mark - Tail following
+
+- (CLGWindowRoutingSpy *)windowWithLogger:(CastLoggerVC *)logger {
+    CLGWindowRoutingSpy *window = [[CLGWindowRoutingSpy alloc]
+        initWithContentRect:NSMakeRect(0, 0, 718, 500)
+                  styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskResizable
+                    backing:NSBackingStoreBuffered
+                      defer:NO];
+    window.contentViewController = logger;
+    [logger.view layoutSubtreeIfNeeded];
+    [window.contentView layoutSubtreeIfNeeded];
+    return window;
+}
+
+- (NSUInteger)visibleLineCapacityOfLogger:(CastLoggerVC *)logger {
+    NSTextView *logTextView = [self logTextView:logger];
+    CGFloat lineHeight = [logTextView.layoutManager defaultLineHeightForFont:logTextView.font];
+    if (!(lineHeight > 0.0)) {
+        lineHeight = 16.0;
+    }
+    CGFloat visibleHeight = NSHeight(logTextView.enclosingScrollView.contentView.bounds);
+    return MAX((NSUInteger)floor(visibleHeight / lineHeight), (NSUInteger)1);
+}
+
+- (NSArray<NSString *> *)payloadsWithPrefix:(NSString *)prefix count:(NSUInteger)count {
+    NSMutableArray<NSString *> *payloads = [NSMutableArray arrayWithCapacity:count];
+    for (NSUInteger index = 0; index < count; index += 1) {
+        [payloads addObject:[NSString stringWithFormat:@"%@ line %lu", prefix, (unsigned long)index]];
+    }
+    return payloads;
+}
+
+- (NSUInteger)lineCountInText:(NSString *)text {
+    NSUInteger lines = 0;
+    for (NSUInteger index = 0; index < text.length; index += 1) {
+        if ([text characterAtIndex:index] == '\n') {
+            lines += 1;
+        }
+    }
+    return lines;
+}
+
+- (void)testBurstBeyondFiveScreensLandsAtOnceWithAJumpNotice {
+    CastLoggerVC *logger = [self newLogger];
+    CLGWindowRoutingSpy *window = [self windowWithLogger:logger];
+    NSUInteger burst = [self visibleLineCapacityOfLogger:logger] * 8;
+
+    [self appendPayloads:[self payloadsWithPrefix:@"burst" count:burst] toLogger:logger];
+
+    NSTextView *logTextView = [self logTextView:logger];
+    NSTextField *statusField = [self field:@"queryStatusText" logger:logger];
+    NSClipView *clipView = logTextView.enclosingScrollView.contentView;
+
+    XCTAssertEqual([self lineCountInText:logTextView.string], burst);
+    XCTAssertEqualObjects(statusField.stringValue,
+                          ([NSString stringWithFormat:@"+%lu lines", (unsigned long)burst]));
+    XCTAssertFalse(statusField.hidden);
+    XCTAssertEqualWithAccuracy(NSMaxY(clipView.bounds), NSMaxY(clipView.documentRect), 2.0);
+
+    window.contentViewController = nil;
+    [self finishLogger:logger];
+}
+
+- (void)testBurstWithinFiveScreensIsRevealedInStepsAndEndsAtTheTail {
+    CastLoggerVC *logger = [self newLogger];
+    CLGWindowRoutingSpy *window = [self windowWithLogger:logger];
+    NSUInteger burst = [self visibleLineCapacityOfLogger:logger] * 2;
+
+    [self appendPayloads:[self payloadsWithPrefix:@"step" count:burst] toLogger:logger];
+
+    NSTextView *logTextView = [self logTextView:logger];
+    NSTextField *statusField = [self field:@"queryStatusText" logger:logger];
+    NSClipView *clipView = logTextView.enclosingScrollView.contentView;
+
+    XCTAssertGreaterThan([self lineCountInText:logTextView.string], (NSUInteger)0);
+    XCTAssertLessThan([self lineCountInText:logTextView.string], burst);
+    XCTAssertTrue(statusField.hidden);
+
+    XCTestExpectation *settled = [self expectationWithDescription:@"sliced burst settles"];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+        [settled fulfill];
+    });
+    [self waitForExpectations:@[settled] timeout:2.0];
+
+    XCTAssertEqual([self lineCountInText:logTextView.string], burst);
+    XCTAssertEqualWithAccuracy(NSMaxY(clipView.bounds), NSMaxY(clipView.documentRect), 2.0);
+
+    window.contentViewController = nil;
+    [self finishLogger:logger];
+}
+
+- (void)testScrollingBackFromTheTailIsNotUndoneByIncomingBatches {
+    CastLoggerVC *logger = [self newLogger];
+    CLGWindowRoutingSpy *window = [self windowWithLogger:logger];
+    NSUInteger burst = [self visibleLineCapacityOfLogger:logger] * 8;
+
+    [self appendPayloads:[self payloadsWithPrefix:@"first" count:burst] toLogger:logger];
+
+    NSTextView *logTextView = [self logTextView:logger];
+    NSClipView *clipView = logTextView.enclosingScrollView.contentView;
+    XCTAssertEqualWithAccuracy(NSMaxY(clipView.bounds), NSMaxY(clipView.documentRect), 2.0);
+
+    [clipView scrollToPoint:NSMakePoint(NSMinX(clipView.bounds), 40.0)];
+    [logTextView.enclosingScrollView reflectScrolledClipView:clipView];
+    CGFloat restingOrigin = NSMinY(clipView.bounds);
+
+    [self appendPayloads:[self payloadsWithPrefix:@"second" count:burst] toLogger:logger];
+
+    XCTAssertEqualWithAccuracy(NSMinY(clipView.bounds), restingOrigin, 0.5);
+
+    window.contentViewController = nil;
+    [self finishLogger:logger];
+}
+
 @end

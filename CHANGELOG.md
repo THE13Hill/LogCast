@@ -19,6 +19,16 @@ framework.
 
 ### Changed
 
+- **Tail following, macOS receiver** — the log page no longer takes a fresh
+  1-second batch in one jump. Batches up to a screenful land at once, batches up
+  to five screens are revealed in two to four steps about 40 ms apart, and a
+  larger batch is treated as a jump and reported as `+N lines` for three seconds.
+  The scroll view now holds the tail through a dedicated clip view, so a growing
+  document follows without a repositioning pass, `allowsNonContiguousLayout` keeps
+  an append from re-laying out the whole buffer, and incoming text no longer
+  drags the page away from a reader who scrolled back — reaching the bottom again
+  resumes following.
+
 - **Receiver source list, documented** — `Receiver/README.md`, both receiver
   READMEs, `docs/DESIGN.md` and `docs/SPEC.md` now state the actual behaviour: a
   row appears only after a datagram from that source decodes, rows dim but are
