@@ -1,0 +1,214 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to attach the assets to (must already exist)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  framework:
+    name: Sender framework (XCFramework)
+    runs-on: macos-15
+    outputs:
+      asset: ${{ steps.pack.outputs.asset }}
+      checksum: ${{ steps.checksum.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: xcodebuild -version
+
+      - name: Archive for iOS
+        run: |
+          xcodebuild archive -project Caster/LogCast.xcodeproj -scheme LogCast \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/ios.xcarchive \
+            SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Archive for the simulator
+        run: |
+          xcodebuild archive -project Caster/LogCast.xcodeproj -scheme LogCast \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -archivePath build/sim.xcarchive \
+            SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Combine into an XCFramework
+        id: pack
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="${tag#v}"
+          asset="LogCast-${version}.xcframework.zip"
+          xcodebuild -create-xcframework \
+            -framework build/ios.xcarchive/Products/Library/Frameworks/LogCast.framework \
+            -framework build/sim.xcarchive/Products/Library/Frameworks/LogCast.framework \
+            -output build/LogCast.xcframework
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent build/LogCast.xcframework "dist/${asset}"
+          echo "asset=${asset}" >> "$GITHUB_OUTPUT"
+          ls -l dist
+
+      - name: Compute the Swift Package checksum
+        id: checksum
+        run: |
+          value="$(swift package compute-checksum "dist/${{ steps.pack.outputs.asset }}")"
+          echo "value=${value}" >> "$GITHUB_OUTPUT"
+          printf '%s  %s\n' "$value" "${{ steps.pack.outputs.asset }}" \
+            > "dist/${{ steps.pack.outputs.asset }}.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcframework
+          path: dist/*
+
+  windows:
+    name: Windows receiver (${{ matrix.folder }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: win-x64
+            flavor: modern
+            folder: win-x64
+          - runtime: win-x64
+            flavor: legacy
+            folder: win7-x64
+          - runtime: win-x86
+            flavor: legacy
+            folder: win7-x86
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            6.0.x
+
+      - name: Publish the .NET 8 build
+        if: matrix.flavor == 'modern'
+        shell: bash
+        run: sh Receiver/Windows/tools/publish.sh ${{ matrix.runtime }}
+
+      - name: Publish the .NET 6 Windows 7 build
+        if: matrix.flavor == 'legacy'
+        shell: bash
+        run: sh Receiver/Windows/tools/publish-legacy.sh ${{ matrix.runtime }}
+
+      - name: Package the output
+        id: package
+        shell: bash
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="${tag#v}"
+          asset="CastLogger-${{ matrix.folder }}-${version}.zip"
+          mkdir -p dist
+          cd "Receiver/Windows/artifacts/${{ matrix.folder }}"
+          if command -v 7z >/dev/null 2>&1; then
+            # The payload is already a compressed single file, so -mx=1 is free.
+            7z a -tzip -mx=1 "${GITHUB_WORKSPACE}/dist/${asset}" ./* > /dev/null
+          else
+            powershell -NoProfile -Command \
+              "Compress-Archive -Path * -DestinationPath '${GITHUB_WORKSPACE}/dist/${asset}' -Force"
+          fi
+          cd "$GITHUB_WORKSPACE"
+          echo "asset=${asset}" >> "$GITHUB_OUTPUT"
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.folder }}
+          path: dist/*
+
+  macos:
+    name: macOS receiver (app bundle)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app
+        run: |
+          xcodebuild -project Receiver/macOS/CastLogger.xcodeproj \
+            -scheme CastLogger -configuration Release \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Package the bundle
+        id: pack
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="${tag#v}"
+          asset="CastLogger-macos-${version}.zip"
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/Build/Products/Release/CastLogger.app "dist/${asset}"
+          echo "asset=${asset}" >> "$GITHUB_OUTPUT"
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: dist/*
+
+  release:
+    name: Attach the assets to the release
+    needs: [framework, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Build the checksum index
+        run: |
+          cd dist
+          sha256sum -- *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: ${{ inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          append_body: |
+            ### Binary targets
+
+            Every Windows package is a self-contained single-file build: unpack it
+            and run `CastLogger.exe`. `win-x64` is the .NET 8 build; `win7-x64` and
+            `win7-x86` are the .NET 6 legacy build for Windows 7, which also ships
+            `Start-Legacy-With-Trace.cmd` for a startup trace.
+
+            The macOS package holds `CastLogger.app`, built without a Developer ID,
+            so Gatekeeper holds the first launch: right-click the app and choose
+            **Open**, or clear the quarantine flag with
+            `xattr -dr com.apple.quarantine CastLogger.app`.
+
+            The sender framework is published as a binary target as well:
+
+            ```swift
+            .binaryTarget(
+                name: "LogCast",
+                url: "https://github.com/THE13Hill/LogCast/releases/download/${{ inputs.tag || github.ref_name }}/${{ needs.framework.outputs.asset }}",
+                checksum: "${{ needs.framework.outputs.checksum }}"
+            )
+            ```

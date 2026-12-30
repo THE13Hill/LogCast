@@ -126,6 +126,8 @@ second machine, not a second window.
 .package(url: "https://github.com/THE13Hill/LogCast.git", from: "1.0.0")
 ```
 
+Releases also publish the framework as a prebuilt XCFramework; the release notes carry the `.binaryTarget` snippet and its checksum.
+
 ### CocoaPods
 
 ```ruby
@@ -231,6 +233,7 @@ The optional `encryptionKey` applies a flipped indexed-XOR transform. **It is ob
 - [`docs/DESIGN.md`](docs/DESIGN.md) — API shape, identity, lifecycle, threading
 - [`docs/SPEC.md`](docs/SPEC.md) — behavioural contract and acceptance cases
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — adopting it in an existing app
+- [`docs/RELEASING.md`](docs/RELEASING.md) — tagging a release, and the packages CI attaches to it
 
 ## Build and test
 

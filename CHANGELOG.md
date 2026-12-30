@@ -18,6 +18,15 @@ framework.
   executable), and shown at the top of the README. The design is stated in the
   README and the artwork clause in `CONTRIBUTING.md` now covers third-party
   assets.
+- **Release workflow** — pushing a `v*` tag, or dispatching the workflow by hand,
+  now produces the whole download set in `.github/workflows/release.yml`: the
+  Windows receiver is published for `win-x64`, `win7-x64` and `win7-x86` through
+  the same `publish.sh` and `publish-legacy.sh` used locally, the macOS receiver
+  is built and zipped as `CastLogger.app`, the sender framework is archived for
+  device and simulator and combined into an XCFramework, and every package plus a
+  `SHA256SUMS.txt` index is attached to the release. The release body carries the
+  `binaryTarget` snippet with the computed checksum, so the framework can be
+  consumed without the source.
 
 ### Changed
 

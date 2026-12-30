@@ -27,6 +27,7 @@ jobs:
         run: |
           ruby -c LogCast.podspec
           ruby -c Caster/scripts/generate_xcode_project.rb
+          ruby -ryaml -e 'Dir[".github/workflows/*.yml"].each { |f| YAML.load_file(f) }'
           python3 -m py_compile Receiver/Windows/tools/send_fixture.py
           sh -n Receiver/Windows/tools/publish.sh
           sh -n Receiver/Windows/tools/publish-legacy.sh
