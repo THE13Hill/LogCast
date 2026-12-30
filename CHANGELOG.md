@@ -45,6 +45,11 @@ framework.
   remote dependency only at the root and the podspec's license reference is
   relative to the spec. No API, wire-format, or behaviour change.
 
+- **Version alignment** — every artifact reports `1.0.0`. The demo app and the
+  macOS receiver carried `1.0`, and the two Windows receivers carried `1.1.3`;
+  their marketing and assembly versions now match the sender framework and the
+  podspec, so version strings read the same across the suite. No code change.
+
 ## [1.0.0] - 2026-12-29
 
 First public release.
