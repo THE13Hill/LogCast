@@ -251,3 +251,12 @@ Issues and pull requests are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
+
+The icon is an original design by the maintainer: a signal mark, the kind a device
+broadcasts with, turned upside down so it radiates outward instead of inward, and
+its source dot replaced by the word `Log`. That is the whole idea — one sender
+throws lines out and never learns who picked them up. It uses two colours only,
+black `#000000` and orange `#FF7A1A`, and ships as the demo app icon, the macOS
+receiver icon (on a rounded plate, 16–1024 px) and the Windows `.ico`. It was
+drawn for this project, is released under the same MIT terms as the code, and no
+third-party artwork is bundled.

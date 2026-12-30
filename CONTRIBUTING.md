@@ -59,6 +59,10 @@ ran it against: which device, which OS, wired or Wi-Fi, and which receiver.
   receiver is C# with nullable reference types and warnings-as-errors on.
 - No new third-party dependencies. Every receiver is dependency-free by design,
   and the sender links only Foundation.
+- Artwork is original as well: the app icon, the Windows `.ico` and the demo
+  graphics were made for this project. Do not add third-party icons, stock
+  illustrations, or font-derived glyphs without a licence that permits
+  redistribution.
 - Public headers carry doc comments; implementation comments explain *why*, not
   *what*.
 - Keep test vectors literal. When a codec or framing change is intended, update

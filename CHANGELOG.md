@@ -15,7 +15,9 @@ framework.
 - **Project icon** — an upside-down signal mark whose dot is the word `Log`, black
   field and orange mark. Used by the demo app, the macOS receiver (rounded plate
   and full 16–1024 px set) and the Windows receiver (multi-size `.ico` on the
-  executable), and shown at the top of the README.
+  executable), and shown at the top of the README. The design is stated in the
+  README and the artwork clause in `CONTRIBUTING.md` now covers third-party
+  assets.
 
 ### Changed
 
