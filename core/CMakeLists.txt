@@ -33,6 +33,12 @@ else()
     target_compile_options(logcast PRIVATE -Wall -Wextra)
 endif()
 
+# inet_pton and ntohl live in ws2_32 on Windows, and a static library does not record
+# that dependency for its consumers.
+if(WIN32)
+    target_link_libraries(logcast PUBLIC ws2_32)
+endif()
+
 include(GNUInstallDirs)
 install(TARGETS logcast ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
