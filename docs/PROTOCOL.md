@@ -13,7 +13,7 @@ is required.
 |---|---|
 | Transport | UDP over IPv4 |
 | Destination | Caller-provided multicast group and port |
-| TTL | 1 |
+| TTL | Caller-provided, `1`...`255`, default `1` |
 | Socket mode | Nonblocking |
 | Maximum complete UDP payload | 65,507 bytes |
 | Default payload segment size | 5,000 bytes |

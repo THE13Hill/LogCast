@@ -5,10 +5,33 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for the sender
 framework.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-31
+
+First public release: the iOS sender framework, the macOS and Windows receivers,
+the demo host, and the download set this tag publishes.
 
 ### Added
 
+- **Sender** — `LCLogCastConfiguration`, `LCLogCaster`, and
+  `LCLogCastPacketEncoder`: an outbound-only IPv4 UDP multicast log sender for
+  iOS 13+, also buildable for macOS 13 so the suite runs without a simulator.
+  Non-blocking sends, caller-owned source identity, optional interface binding,
+  segmentation above a configurable payload limit, and typed errors for every
+  failure path.
+- **v1 wire format** — 16-bit little-endian header, UTF-8 source identifier,
+  single-message frames, and a flipped indexed-XOR payload transform
+  (obfuscation, not encryption). Documented byte for byte in `docs/PROTOCOL.md`.
+- **macOS receiver** — AppKit app with a source list and activity meter, one log
+  window per source, pause-without-stopping reception, Find/Filter, export to
+  UTF-8, persistent settings, interface selection and rejoin on network change,
+  a bounded recovery watchdog, and metadata-only self-diagnostics.
+- **Windows receiver** — Windows Forms port of the same behaviour on .NET 8,
+  plus a .NET 6 build for Windows 7 SP1, sharing one platform-independent core.
+- **DemoApp** — minimal iOS host demonstrating configuration, source-ID
+  persistence, start/stop, and sending.
+- **Tooling** — Swift Package Manager manifest, CocoaPods podspec, Xcode project
+  generator script, Python multicast fixture sender for receiver testing, and
+  CI for the sender, both receiver cores, and their builds.
 - **Topology diagrams** — the README and `docs/DESIGN.md` now show one source to
   many receivers and many sources to many receivers, with example host addresses
   and multicast groups, and state what the fan-out costs the sender (nothing).
@@ -38,7 +61,8 @@ framework.
   document follows without a repositioning pass, `allowsNonContiguousLayout` keeps
   an append from re-laying out the whole buffer, and incoming text no longer
   drags the page away from a reader who scrolled back — reaching the bottom again
-  resumes following.
+  resumes following. The Windows receiver is left as it was: there the log takes a
+  fresh batch a line at a time, like the text views desktop users already know.
 
 - **Receiver source list, documented** — `Receiver/README.md`, both receiver
   READMEs, `docs/DESIGN.md` and `docs/SPEC.md` now state the actual behaviour: a
@@ -59,33 +83,6 @@ framework.
   their marketing and assembly versions now match the sender framework and the
   podspec, so version strings read the same across the suite. No code change.
 
-## [1.0.0] - 2026-12-29
-
-First public release.
-
-### Added
-
-- **Sender** — `LCLogCastConfiguration`, `LCLogCaster`, and
-  `LCLogCastPacketEncoder`: an outbound-only IPv4 UDP multicast log sender for
-  iOS 13+, also buildable for macOS 13 so the suite runs without a simulator.
-  Non-blocking sends, caller-owned source identity, optional interface binding,
-  segmentation above a configurable payload limit, and typed errors for every
-  failure path.
-- **v1 wire format** — 16-bit little-endian header, UTF-8 source identifier,
-  single-message frames, and a flipped indexed-XOR payload transform
-  (obfuscation, not encryption). Documented byte for byte in `docs/PROTOCOL.md`.
-- **macOS receiver** — AppKit app with a source list and activity meter, one log
-  window per source, pause-without-stopping reception, Find/Filter, export to
-  UTF-8, persistent settings, interface selection and rejoin on network change,
-  a bounded recovery watchdog, and metadata-only self-diagnostics.
-- **Windows receiver** — Windows Forms port of the same behaviour on .NET 8,
-  plus a .NET 6 build for Windows 7 SP1, sharing one platform-independent core.
-- **DemoApp** — minimal iOS host demonstrating configuration, source-ID
-  persistence, start/stop, and sending.
-- **Tooling** — Swift Package Manager manifest, CocoaPods podspec, Xcode project
-  generator script, Python multicast fixture sender for receiver testing, and
-  CI for the sender, both receiver cores, and their builds.
-
 ### Removed
 
 - The legacy `EV1` payload transform and the per-connection `EV1`/`EV2` method
@@ -102,5 +99,4 @@ First public release.
 - Multicast delivery cannot be verified in CI. Simulators and VPN routing do not
   reproduce it; it needs a physical device, a receiver, and a real LAN segment.
 
-[Unreleased]: https://github.com/THE13Hill/LogCast/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/THE13Hill/LogCast/releases/tag/v1.0.0
