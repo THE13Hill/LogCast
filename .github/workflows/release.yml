@@ -25,6 +25,8 @@ jobs:
       checksum: ${{ steps.checksum.outputs.value }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Toolchain
         run: xcodebuild -version
@@ -93,6 +95,8 @@ jobs:
             folder: win7-x86
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -140,6 +144,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Build app
         run: |
@@ -180,6 +186,47 @@ jobs:
           sha256sum -- *.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
+      - name: Compose the download notes
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          ASSET: ${{ needs.framework.outputs.asset }}
+          CHECKSUM: ${{ needs.framework.outputs.checksum }}
+        run: |
+          cat > dist/APPENDIX.md <<EOF
+          ### Downloads
+
+          | Asset | What it is |
+          | --- | --- |
+          | \`${ASSET}\` | Sender framework for iOS, device and simulator slices combined |
+          | \`CastLogger-macos-*.zip\` | macOS receiver as \`CastLogger.app\` |
+          | \`CastLogger-win-x64-*.zip\` | Windows receiver, .NET 8, self-contained single file |
+          | \`CastLogger-win7-x64-*.zip\`, \`CastLogger-win7-x86-*.zip\` | Windows 7 build, .NET 6 |
+          | \`SHA256SUMS.txt\` | SHA-256 of every package in this release |
+
+          ### Binary targets
+
+          Every Windows package is a self-contained single-file build: unpack it
+          and run \`CastLogger.exe\`. \`win-x64\` is the .NET 8 build; \`win7-x64\` and
+          \`win7-x86\` are the .NET 6 legacy build for Windows 7, which also ships
+          \`Start-Legacy-With-Trace.cmd\` for a startup trace.
+
+          The macOS package holds \`CastLogger.app\`, built without a Developer ID,
+          so Gatekeeper holds the first launch: right-click the app and choose
+          **Open**, or clear the quarantine flag with
+          \`xattr -dr com.apple.quarantine CastLogger.app\`.
+
+          The sender framework is published as a binary target as well:
+
+          \`\`\`swift
+          .binaryTarget(
+              name: "LogCast",
+              url: "https://github.com/THE13Hill/LogCast/releases/download/${TAG}/${ASSET}",
+              checksum: "${CHECKSUM}"
+          )
+          \`\`\`
+          EOF
+          cat dist/APPENDIX.md
+
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
@@ -190,25 +237,25 @@ jobs:
           files: |
             dist/*.zip
             dist/SHA256SUMS.txt
-          append_body: |
-            ### Binary targets
 
-            Every Windows package is a self-contained single-file build: unpack it
-            and run `CastLogger.exe`. `win-x64` is the .NET 8 build; `win7-x64` and
-            `win7-x86` are the .NET 6 legacy build for Windows 7, which also ships
-            `Start-Legacy-With-Trace.cmd` for a startup trace.
+      # generate_release_notes makes GitHub own the body, so the download notes are
+      # appended afterwards instead of being passed to the action.
+      - name: Append the download notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          gh release view "$tag" --json body --jq .body > dist/body.md
+          python3 - dist/body.md dist/APPENDIX.md <<'PYEOF'
+          import pathlib
+          import sys
 
-            The macOS package holds `CastLogger.app`, built without a Developer ID,
-            so Gatekeeper holds the first launch: right-click the app and choose
-            **Open**, or clear the quarantine flag with
-            `xattr -dr com.apple.quarantine CastLogger.app`.
+          body = pathlib.Path(sys.argv[1]).read_text()
+          appendix = pathlib.Path(sys.argv[2]).read_text()
+          marker = '### Downloads'
+          if marker in body:
+              body = body.split(marker)[0].rstrip() + '\n\n'
+          pathlib.Path('dist/final.md').write_text(body + appendix)
+          PYEOF
+          gh release edit "$tag" --notes-file dist/final.md
 
-            The sender framework is published as a binary target as well:
-
-            ```swift
-            .binaryTarget(
-                name: "LogCast",
-                url: "https://github.com/THE13Hill/LogCast/releases/download/${{ inputs.tag || github.ref_name }}/${{ needs.framework.outputs.asset }}",
-                checksum: "${{ needs.framework.outputs.checksum }}"
-            )
-            ```
