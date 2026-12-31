@@ -11,7 +11,7 @@
 
 Pod::Spec.new do |spec|
   spec.name = "LogCast"
-  spec.version = "1.0.0"
+  spec.version = "1.1.0"
   spec.summary = "Outbound IPv4 UDP multicast log sender for iOS."
   spec.description = <<-DESC
     LogCast streams diagnostic logs from an iOS app as IPv4 UDP multicast

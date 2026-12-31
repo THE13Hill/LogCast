@@ -6,7 +6,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>CastLogger</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>CastLogger</Product>
     <Description>Windows multicast log receiver</Description>
     <ApplicationIcon>CastLogger.ico</ApplicationIcon>
